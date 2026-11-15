@@ -1,0 +1,32 @@
+# Operating system & editor artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Node / Python / local caches
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+coverage/
+
+# Environment and secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Temporary evaluation scratch outputs
+*.tmp
+*.log
+.wreck-scratch/

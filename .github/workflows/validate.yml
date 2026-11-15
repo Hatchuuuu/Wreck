@@ -1,0 +1,29 @@
+name: Validate WRECK Skill Package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Skill Package, Links & Fixture Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run WRECK skill package validator
+        run: python tests/validate_skill.py
+
+      - name: Run Fixture 05 baseline unit tests
+        run: python -B -m unittest discover -s tests/fixtures/05-mixed-existing-project -v
