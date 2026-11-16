@@ -75,7 +75,7 @@ WRECK prohibits model-invented quality ratings (never claiming `"UI Polish: 88%"
 ## Before and after demonstration
 
 <p align="center">
-  <img src="docs/assets/card-before-after.svg" width="880" alt="Before and After transformation on Clinical Laboratory Specimen Tracker" />
+  <img src="docs/assets/card-before-after.png" width="880" alt="Before and After transformation on Clinical Laboratory Specimen Tracker" />
 </p>
 
 Walk through the full test-verified comparison in [docs/before-and-after.md](docs/before-and-after.md) comparing [tests/fixtures/01-design-slop/](tests/fixtures/01-design-slop/) against [tests/fixtures/01-design-slop-repaired/](tests/fixtures/01-design-slop-repaired/).
