@@ -1,28 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 74" width="880" height="74" role="img" aria-label="WRECK v1.0.0 quick command triggers">
-  <rect x="1" y="1" width="878" height="72" rx="10" fill="#090d14" stroke="#1e293b" stroke-width="1.5"/>
-  <text x="24" y="27" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ff4d00" letter-spacing="1">SHORTHAND TRIGGERS //</text>
-  <text x="195" y="27" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12" fill="#94a3b8">Invoke directly inside any compatible coding agent without configuration questionnaires:</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 126" width="880" height="126" role="img" aria-label="WRECK install command and verification pills">
+  <defs>
+    <linearGradient id="ctaStroke" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <!-- Command bar -->
+  <rect x="110" y="8" width="660" height="50" rx="12" fill="#111319" stroke="#272c38" stroke-width="1.5"/>
+  <text x="134" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13.5" fill="#71717a">$</text>
+  <text x="154" y="38" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" fill="#e4e4e7">python skills/wreck/scripts/install_skill.py --agent all</text>
+  <!-- Highlighted right CTA pill -->
+  <rect x="622" y="15" width="138" height="36" rx="9" fill="#181b25" stroke="url(#ctaStroke)" stroke-width="1.5"/>
+  <text x="691" y="38" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f4f4f5">Install Skill -&gt;</text>
 
-  <g transform="translate(24, 38)">
-    <rect x="0" y="0" width="108" height="24" rx="5" fill="#111927" stroke="#ff4d00" stroke-width="1"/>
-    <text x="54" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ff6a2b">WRECK audit</text>
+  <!-- Three crisp high-contrast badges below -->
+  <rect x="174" y="76" width="168" height="32" rx="8" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1"/>
+  <circle cx="192" cy="92" r="5" fill="#7c3aed"/>
+  <text x="205" y="96.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111319">1 Unified Skill (wreck)</text>
 
-    <rect x="118" y="0" width="98" height="24" rx="5" fill="#111927" stroke="#10b981" stroke-width="1"/>
-    <text x="167" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34d399">WRECK fix</text>
+  <rect x="356" y="76" width="176" height="32" rx="8" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1"/>
+  <circle cx="374" cy="92" r="5" fill="#059669"/>
+  <text x="387" y="96.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111319">9+ Coding Agents</text>
 
-    <rect x="226" y="0" width="110" height="24" rx="5" fill="#111927" stroke="#38bdf8" stroke-width="1"/>
-    <text x="281" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#38bdf8">WRECK build</text>
-
-    <rect x="346" y="0" width="94" height="24" rx="5" fill="#111927" stroke="#334155" stroke-width="1"/>
-    <text x="393" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#e2e8f0">WRECK ui</text>
-
-    <rect x="450" y="0" width="98" height="24" rx="5" fill="#111927" stroke="#334155" stroke-width="1"/>
-    <text x="499" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#e2e8f0">WRECK sec</text>
-
-    <rect x="558" y="0" width="104" height="24" rx="5" fill="#111927" stroke="#334155" stroke-width="1"/>
-    <text x="610" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#e2e8f0">WRECK arch</text>
-
-    <rect x="672" y="0" width="160" height="24" rx="5" fill="#111927" stroke="#f59e0b" stroke-width="1"/>
-    <text x="752" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#fbbf24">WRECK gate (v1.0)</text>
-  </g>
+  <rect x="546" y="76" width="160" height="32" rx="8" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="1"/>
+  <circle cx="564" cy="92" r="5" fill="#2563eb"/>
+  <text x="577" y="96.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111319">Apache 2.0 · v1.0.0</text>
 </svg>
