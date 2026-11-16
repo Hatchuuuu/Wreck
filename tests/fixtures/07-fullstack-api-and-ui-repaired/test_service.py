@@ -77,11 +77,13 @@ class TestFullStackServiceRepairs(unittest.TestCase):
         archived_by_attacker = archive_project(self.conn, project_id=10, caller_user_id=2)
         self.assertFalse(archived_by_attacker)
         row = self.conn.execute("SELECT archived FROM projects WHERE id = 10").fetchone()
+        assert row is not None
         self.assertEqual(row[0], 0)
 
         archived_by_owner = archive_project(self.conn, project_id=10, caller_user_id=1)
         self.assertTrue(archived_by_owner)
         row_after = self.conn.execute("SELECT archived FROM projects WHERE id = 10").fetchone()
+        assert row_after is not None
         self.assertEqual(row_after[0], 1)
 
     def test_render_projects_html_escapes_xss_and_wires_accessible_controls(self):

@@ -13,7 +13,11 @@ AFTER_DIR = FIXTURES_DIR / "01-design-slop-repaired"
 
 def hex_to_rgb(hex_str: str) -> tuple[float, float, float]:
     h = hex_str.lstrip("#")
-    return tuple(int(h[i : i + 2], 16) / 255.0 for i in (0, 2, 4))
+    return (
+        int(h[0:2], 16) / 255.0,
+        int(h[2:4], 16) / 255.0,
+        int(h[4:6], 16) / 255.0,
+    )
 
 
 def relative_luminance(hex_str: str) -> float:
