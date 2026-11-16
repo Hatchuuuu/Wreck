@@ -22,10 +22,12 @@
   <a href="#contributing">Contributing</a>
 </p>
 
+```bash
+python skills/wreck/scripts/install_skill.py --agent all
+```
+
 <p align="center">
-  <a href="#quick-start">
-    <img src="docs/assets/hero-cta-pills.svg" width="880" alt="Install WRECK skill across 9+ coding agents" />
-  </a>
+  <img src="docs/assets/hero-cta-pills.svg" width="880" alt="1 Unified Skill · 9+ Coding Agents · Apache 2.0 v1.0.0" />
 </p>
 
 ---
