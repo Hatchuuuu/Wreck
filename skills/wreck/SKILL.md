@@ -29,7 +29,7 @@ license: Apache-2.0
 
 Activate WRECK when:
 
-- The user invokes `/wreck`, `WRECK audit`, `WRECK fix`, `WRECK ui`, `WRECK sec`, `WRECK build`, `WRECK gate`, or asks to audit, review, or fix software quality.
+- The user invokes `/wreck`, `WRECK audit`, `WRECK fix`, `WRECK ui`, `WRECK sec`, `WRECK arch`, `WRECK build`, `WRECK gate`, or asks to audit, review, or fix software quality.
 - Challenging or removing "AI slop" (generic neon/glassmorphic SaaS templates applied to mismatched domains, fabricated KPI metrics or logos, inconsistent spacing/typography, dead buttons, or no-op handlers).
 - Repairing broken end-to-end workflows, security flaws, or coupled code while preserving existing working features.
 - Bootstrapping a new feature or project with deliberate design, architecture, security, and testing guardrails ("Build without slop").

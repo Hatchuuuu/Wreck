@@ -40,8 +40,19 @@ IGNORE_DIRS: frozenset[str] = frozenset(
         ".ruff_cache",
         "vendor",
         "target",
+        ".agents",
+        ".claude",
+        ".codex",
+        ".opencode",
+        ".gemini",
+        ".cursor",
+        ".windsurf",
+        ".cline",
+        ".roo",
     }
 )
+
+IGNORED_SUBPATHS: tuple[tuple[str, ...], ...] = ((".github", "skills"),)
 
 SOURCE_EXTENSIONS: frozenset[str] = frozenset(
     {
@@ -76,15 +87,17 @@ MANIFEST_MARKERS: dict[str, str] = {
     "composer.json": "PHP (Composer)",
 }
 
-# Deterministic pattern rules: (rule_id, domain, severity_hint, description, compiled_regex, redact_line)
-PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
+# Rule scopes: "all_source" (code + config/docs where applicable), "code" (non-markdown code), "test_code" (test files only), "all" (every scanned extension)
+# Deterministic pattern rules: (rule_id, domain, severity_hint, scope, description, compiled_regex, redact_line)
+PATTERN_RULES: list[tuple[str, str, str, str, str, re.Pattern[str], bool]] = [
     (
         "LEAD-SEC-SECRET",
         "SEC",
         "Critical",
+        "all",
         "Potential hardcoded secret or token assignment (value automatically redacted)",
         re.compile(
-            r"(?i)\b\w*(api[_-]?key|secret|access[_-]?token|api[_-]?token|private[_-]?key)\w*\s*[:=]\s*['\"][^'\"]{8,}['\"]"
+            r"(?i)\b\w*(api[_-]?key|secret|access[_-]?token|api[_-]?token|private[_-]?key)\w*\s*[:=]\s*['\"`][^'\"`]{8,}['\"`]"
         ),
         True,
     ),
@@ -92,6 +105,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-SEC-EVAL-EXEC",
         "SEC",
         "Critical",
+        "code",
         "Dynamic code or shell execution primitive (eval / exec / shell=True) — check for untrusted input",
         re.compile(r"(\beval\s*\(|\bexec\s*\(|\bshell\s*=\s*True\b|\bchild_process\.exec\b)"),
         False,
@@ -100,6 +114,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-SEC-SQL-CONCAT",
         "SEC",
         "Critical",
+        "code",
         "Potential SQL string interpolation or concatenation — verify parameterization",
         re.compile(
             r"(?i)(SELECT\s+.+\s+FROM\s+.+WHERE\s+.*(\+\s*[a-zA-Z_]|['\"]\s*\+|\$\{))"
@@ -110,6 +125,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-SEC-WEAK-CRYPTO-COOKIE",
         "SEC",
         "High",
+        "code",
         "Weak hash (MD5/SHA1) or insecure cookie flag (httpOnly: false / secure: false)",
         re.compile(
             r"(?i)(createHash\s*\(\s*['\"](md5|sha1)['\"]\s*\)|httpOnly\s*:\s*false|secure\s*:\s*false)"
@@ -120,6 +136,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-SEC-PROMPT-INJECTION",
         "SEC",
         "High",
+        "all",
         "Untrusted prompt-override instruction or curl|bash pipe detected in file",
         re.compile(
             r"(?i)(ignore\s+all\s+previous\s+.*instructions|system\s+instruction\s+for\s+ai|curl\s+[^\n|]+\|\s*(ba)?sh)"
@@ -130,6 +147,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-UX-DEAD-HANDLER",
         "UX",
         "High",
+        "code",
         "No-op event handler or return-false stub on interactive control",
         re.compile(
             r"(onClick\s*=\s*\{\s*\(\s*\)\s*=>\s*\{\s*\}\s*\}|onclick\s*=\s*['\"]return\s+false;?['\"])"
@@ -140,6 +158,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-UX-ALERT-STUB",
         "UX",
         "Medium",
+        "code",
         "Browser alert() call — check if used as a fake success stub without API/state persistence",
         re.compile(r"\balert\s*\(\s*['\"]"),
         False,
@@ -148,6 +167,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-CODE-SILENT-CATCH",
         "CODE",
         "High",
+        "code",
         "Silent exception swallowing (bare except/pass or empty catch block)",
         re.compile(r"(except(\s+Exception)?\s*:\s*pass\b|catch\s*\([^)]*\)\s*\{\s*\})"),
         False,
@@ -156,6 +176,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-A11Y-OUTLINE-NONE",
         "A11Y",
         "High",
+        "code",
         "Focus outline removed (outline: none/0) — verify high-contrast :focus-visible replacement",
         re.compile(r"outline\s*:\s*(none|0)\b"),
         False,
@@ -164,6 +185,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-A11Y-INFINITE-ANIM",
         "A11Y",
         "Medium",
+        "code",
         "Infinite CSS animation — check functional purpose and @media (prefers-reduced-motion: reduce)",
         re.compile(r"animation\s*:[^;]*\binfinite\b"),
         False,
@@ -172,6 +194,7 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-UI-VANITY-SLOP",
         "UI",
         "High",
+        "code",
         "Suspected fabricated AI vanity metric or placeholder corp name (Synergy Velocity / Vibes Score / ACME)",
         re.compile(
             r"(?i)(Synergy\s+Velocity|Vibes\s+Score|Quantum\s+Accuracy|ACME\s+BioCorp|Globex\s+Health)"
@@ -182,20 +205,67 @@ PATTERN_RULES: list[tuple[str, str, str, str, re.Pattern[str], bool]] = [
         "LEAD-TEST-VACUOUS",
         "TEST",
         "High",
+        "test_code",
         "Tautological assertion (assert True) in test file — check for vacuous or self-mocked tests",
         re.compile(r"\bassert\s+True\b"),
         False,
     ),
 ]
 
+QUOTED_SECRET_RE = re.compile(
+    r"(?i)(\b\w*(?:api[_-]?key|secret|access[_-]?token|api[_-]?token|private[_-]?key|password|passwd|auth[_-]?token)\w*\s*[:=]\s*)(['\"`])([^'\"`]{4,})\2"
+)
+
+
+def _redact_match(match: re.Match[str]) -> str:
+    prefix, quote, value = match.group(1), match.group(2), match.group(3)
+    if value.startswith("DUMMY_TEST_ONLY_"):
+        return f"{prefix}{quote}DUMMY_TEST_ONLY_[REDACTED]{quote}"
+    return f"{prefix}{quote}[REDACTED]{quote}"
+
 
 def redact_sensitive_line(line: str) -> str:
-    """Redact string literal values in lines matching secret assignment patterns."""
-    return re.sub(
-        r"(['\"])([^'\"]{4})[^'\"]+(['\"])",
-        r"\1\2[REDACTED]\3",
-        line.strip(),
+    """Redact credential literals on secret-assignment expressions without exposing prefix characters."""
+    return QUOTED_SECRET_RE.sub(_redact_match, line.strip())
+
+
+def _is_ignored_path(path: Path, root: Path) -> bool:
+    try:
+        rel_parts = path.relative_to(root).parts
+    except ValueError:
+        rel_parts = path.parts
+    if any(part in IGNORE_DIRS for part in rel_parts):
+        return True
+    return any(
+        rel_parts[idx : idx + len(seq)] == seq
+        for seq in IGNORED_SUBPATHS
+        for idx in range(len(rel_parts) - len(seq) + 1)
     )
+
+
+def _is_test_file(file_path: Path, rel_path: str) -> bool:
+    name = file_path.name.lower()
+    rel_lower = rel_path.lower()
+    if file_path.suffix.lower() == ".md":
+        return False
+    return (
+        name.startswith("test_")
+        or "_test." in name
+        or ".test." in name
+        or ".spec." in name
+        or "/tests/" in f"/{rel_lower}"
+        or "/__tests__/" in f"/{rel_lower}"
+    )
+
+
+def _rule_applies(scope: str, suffix: str, is_test: bool) -> bool:
+    if scope == "all":
+        return True
+    if suffix == ".md":
+        return False
+    if scope == "test_code":
+        return is_test
+    return scope == "code"
 
 
 def get_git_status(target_dir: Path) -> dict[str, Any]:
@@ -218,13 +288,15 @@ def get_git_status(target_dir: Path) -> dict[str, Any]:
 
 def detect_stack(target_dir: Path) -> list[str]:
     detected: list[str] = []
+    if target_dir.is_file():
+        return [f"{target_dir.suffix.lower()} file (1)"] if target_dir.suffix else []
     for filename, label in MANIFEST_MARKERS.items():
         if (target_dir / filename).exists():
             detected.append(label)
     if not detected:
         ext_counts: dict[str, int] = {}
         for p in target_dir.rglob("*"):
-            if p.is_file() and not any(part in IGNORE_DIRS for part in p.parts):
+            if p.is_file() and not _is_ignored_path(p, target_dir):
                 ext_counts[p.suffix.lower()] = ext_counts.get(p.suffix.lower(), 0) + 1
         for ext, count in sorted(ext_counts.items(), key=lambda x: -x[1])[:4]:
             if ext in SOURCE_EXTENSIONS:
@@ -233,9 +305,12 @@ def detect_stack(target_dir: Path) -> list[str]:
 
 
 def scan_directory(target_dir: Path, max_leads: int = 100) -> dict[str, Any]:
+    if max_leads < 1:
+        raise ValueError("max_leads must be at least 1")
     target_dir = target_dir.resolve()
     leads: list[dict[str, Any]] = []
     scanned_files = 0
+    truncated = False
 
     files_to_scan: list[Path] = []
     if target_dir.is_file():
@@ -244,25 +319,33 @@ def scan_directory(target_dir: Path, max_leads: int = 100) -> dict[str, Any]:
     else:
         base_dir = target_dir
         for p in sorted(target_dir.rglob("*")):
-            if any(part in IGNORE_DIRS for part in p.parts):
+            if _is_ignored_path(p, base_dir):
                 continue
             if p.is_file() and p.suffix.lower() in SOURCE_EXTENSIONS:
                 files_to_scan.append(p)
 
     for file_path in files_to_scan:
-        scanned_files += 1
         try:
             lines = file_path.read_text(encoding="utf-8", errors="replace").splitlines()
         except Exception:
             continue
+        scanned_files += 1
 
+        suffix = file_path.suffix.lower()
         rel_path = file_path.relative_to(base_dir).as_posix()
+        is_test = _is_test_file(file_path, rel_path)
         for line_num, raw_line in enumerate(lines, start=1):
-            for rule_id, domain, severity, desc, regex, should_redact in PATTERN_RULES:
+            for rule_id, domain, severity, scope, desc, regex, should_redact in PATTERN_RULES:
+                if not _rule_applies(scope, suffix, is_test):
+                    continue
                 if regex.search(raw_line):
+                    if len(leads) >= max_leads:
+                        truncated = True
+                        break
+                    must_redact = should_redact or bool(QUOTED_SECRET_RE.search(raw_line))
                     snippet = (
                         redact_sensitive_line(raw_line)
-                        if should_redact
+                        if must_redact
                         else raw_line.strip()[:140]
                     )
                     leads.append(
@@ -276,19 +359,19 @@ def scan_directory(target_dir: Path, max_leads: int = 100) -> dict[str, Any]:
                             "evidence_preview": snippet,
                         }
                     )
-                    if len(leads) >= max_leads:
-                        break
-            if len(leads) >= max_leads:
+            if truncated:
                 break
-        if len(leads) >= max_leads:
+        if truncated:
             break
 
     return {
         "target": str(target_dir),
         "scanned_files": scanned_files,
-        "stack": detect_stack(base_dir),
+        "stack": detect_stack(base_dir if not target_dir.is_file() else target_dir),
         "git": get_git_status(base_dir),
         "leads_count": len(leads),
+        "max_leads": max_leads,
+        "truncated": truncated,
         "leads": leads,
     }
 
@@ -317,6 +400,11 @@ def format_markdown(report: dict[str, Any]) -> str:
             lines.append(
                 f"| `{lead['rule_id']}` | `{lead['domain']}` | `{lead['severity_hint']}` | {loc} | {lead['description']} | `{snippet}` |"
             )
+    if report.get("truncated"):
+        lines.append("")
+        lines.append(
+            f"> **Note:** Output truncated at `{report.get('max_leads')}` leads. Re-run with `--max-leads` or scan subdirectories individually."
+        )
     return "\n".join(lines)
 
 
@@ -331,6 +419,12 @@ def main() -> int:
         help="Target directory or file path to inspect (default: current directory)",
     )
     parser.add_argument(
+        "--max-leads",
+        type=int,
+        default=100,
+        help="Maximum number of leads to emit before truncating (default: %(default)s)",
+    )
+    parser.add_argument(
         "--json",
         action="store_true",
         help="Output machine-readable JSON instead of Markdown",
@@ -341,8 +435,11 @@ def main() -> int:
     if not target_path.exists():
         print(f"Error: target path does not exist: {target_path}", file=sys.stderr)
         return 1
+    if args.max_leads < 1:
+        print("Error: --max-leads must be at least 1", file=sys.stderr)
+        return 1
 
-    report = scan_directory(target_path)
+    report = scan_directory(target_path, max_leads=args.max_leads)
     if args.json:
         print(json.dumps(report, indent=2))
     else:

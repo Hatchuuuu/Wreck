@@ -100,6 +100,11 @@ def install_for_agents(
     base_dir: Path,
     is_global: bool = False,
 ) -> list[Path]:
+    src_resolved = SKILL_PACKAGE_DIR.resolve()
+    base_resolved = base_dir.resolve()
+    if base_resolved.exists() and not base_resolved.is_dir():
+        raise ValueError(f"Target path is not a directory: {base_dir}")
+
     installed_locations: list[Path] = []
     seen_destinations: set[Path] = set()
 
@@ -107,14 +112,23 @@ def install_for_agents(
         proj_paths, global_paths = AGENT_PATHS[agent]
         rel_paths = global_paths if is_global else proj_paths
         for rel in rel_paths:
-            dest = (base_dir / rel).resolve()
+            # Resolve parent first so symlinked skill directories are unlinked directly
+            # instead of dereferencing through an existing symlink target.
+            dest_dir = base_resolved / rel
+            dest = dest_dir.parent.resolve() / dest_dir.name
             if dest in seen_destinations:
                 continue
             seen_destinations.add(dest)
-            if dest == SKILL_PACKAGE_DIR.resolve():
+            if dest == src_resolved:
                 installed_locations.append(dest)
                 continue
-            if dest.exists():
+            if dest.is_relative_to(src_resolved):
+                raise ValueError(
+                    f"Refusing to install skill package inside itself: {dest}"
+                )
+            if dest.is_symlink() or dest.is_file():
+                dest.unlink()
+            elif dest.exists():
                 shutil.rmtree(dest)
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copytree(
@@ -134,7 +148,7 @@ def main() -> int:
         "--agent",
         "-a",
         default="universal,claude,codex,opencode,gemini,cursor",
-        help="Comma-separated agent list (claude, codex, opencode, gemini, cursor, copilot, windsurf, cline, roo, universal, or all).",
+        help="Comma-separated agent list (claude, codex, opencode, gemini, cursor, copilot, windsurf, cline, roo, universal, or all). Default: %(default)s.",
     )
     parser.add_argument(
         "--target-dir",
@@ -153,12 +167,11 @@ def main() -> int:
 
     try:
         agents = resolve_agents(args.agent)
+        base_dir = Path.home() if args.is_global else Path(args.target_dir).resolve()
+        installed = install_for_agents(agents, base_dir=base_dir, is_global=args.is_global)
     except ValueError as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
-
-    base_dir = Path.home() if args.is_global else Path(args.target_dir).resolve()
-    installed = install_for_agents(agents, base_dir=base_dir, is_global=args.is_global)
 
     scope_label = "GLOBAL (~)" if args.is_global else f"PROJECT ({base_dir})"
     print(f"WRECK skill installed successfully [{scope_label}]:")

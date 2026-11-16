@@ -23,7 +23,7 @@ Evaluate user interfaces against these concrete, high-impact WCAG 2.2 criteria:
 
 ### 1.3 Understandable & Robust — Labels, Errors & Reflow
 
-- **Labels or Instructions (SC 3.3.2) & Name, Role, Value (SC 4.1.2):** Every `<input>`, `<select>`, and `<textarea>` must have an programmatic label (`<label htmlFor="...">` or `aria-label`). Placeholders alone are not accessible labels.
+- **Labels or Instructions (SC 3.3.2) & Name, Role, Value (SC 4.1.2):** Every `<input>`, `<select>`, and `<textarea>` must have a programmatic label (`<label htmlFor="...">` or `aria-label`). Placeholders alone are not accessible labels.
 - **Error Identification (SC 3.3.1):** Form errors must be programmatically associated with the invalid field (`aria-invalid="true"`, `aria-describedby`) and announced (`role="alert"` or `aria-live="polite"`).
 - **Reflow (SC 1.4.10):** Layouts must adapt cleanly down to `320px` width (or `400%` zoom on `1280px` desktop) without requiring two-dimensional scrolling for non-tabular content. Flag fixed multi-column pixel grids (`repeat(4, 340px)`).
 

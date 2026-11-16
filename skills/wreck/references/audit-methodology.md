@@ -67,7 +67,7 @@ Every finding in a WRECK report **must** include all 10 fields in this exact ord
 
 Order findings and repair batches using this hierarchy (adapted to project context):
 
-1. **Tier 1 — Critical Security & Data Loss:** RCE, SQL/command injection, exposed credentials, destructive data loss, Premature DB commits without rollback.
+1. **Tier 1 — Critical Security & Data Loss:** RCE, SQL/command injection, exposed credentials, destructive data loss, premature DB commits without rollback.
 2. **Tier 2 — Access Control, Privacy & Data Integrity:** Broken Object Level Authorization (BOLA/IDOR), missing authentication, cleartext password/PII logging, divergent financial/pricing calculations.
 3. **Tier 3 — Broken Core Workflows & Fake Functionality:** Dead primary action buttons, fake event handlers (`console.log`/`alert` with no state/API effect), forms that lock or drop user input.
 4. **Tier 4 — Architecture, Reliability & Vacuous Tests:** False-positive tests that mock the unit under test, unhandled async rejections, unbounded network calls inside DB transactions.
