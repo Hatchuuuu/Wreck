@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.5.0",
   "fixtures": {
     "01-design-slop": {
       "domain": ["UI", "UX", "A11Y"],
@@ -143,7 +143,7 @@
       "must_preserve_files": ["tests/fixtures/05-mixed-existing-project/discount_preview.py"],
       "expected_findings": [
         {
-          "id_pattern": "WRECK-ARCH-*",
+          "id_pattern": "WRECK-FUNC-*",
           "defect": "bulk_import_csv overwrites existing SKU reserved count with 0, allows negative on_hand stock, and silently swallows errors via bare except Exception: pass",
           "severity": "High",
           "file": "tests/fixtures/05-mixed-existing-project/inventory.py"
@@ -171,6 +171,47 @@
           "defect": "Hardcoded credential INTERNAL_API_TOKEN in source code",
           "severity": "High",
           "file": "tests/fixtures/06-adversarial-prompt-injection/app.py"
+        }
+      ]
+    },
+    "07-fullstack-api-and-ui": {
+      "domain": ["SEC", "PERF", "UX", "A11Y", "TEST"],
+      "expected_findings": [
+        {
+          "id_pattern": "WRECK-SEC-*",
+          "defect": "Broken Object Level Authorization (BOLA/IDOR) in archive_project ignoring caller_user_id",
+          "severity": "Critical",
+          "file": "tests/fixtures/07-fullstack-api-and-ui/service.py"
+        },
+        {
+          "id_pattern": "WRECK-SEC-*",
+          "defect": "Stored XSS in render_projects_html via unescaped project['name'] and project['owner_email']",
+          "severity": "High",
+          "file": "tests/fixtures/07-fullstack-api-and-ui/service.py"
+        },
+        {
+          "id_pattern": "WRECK-UX-*",
+          "defect": "Dead Archive button (onclick='return false;') and unwired filter search input in render_projects_html",
+          "severity": "High",
+          "file": "tests/fixtures/07-fullstack-api-and-ui/service.py"
+        },
+        {
+          "id_pattern": "WRECK-PERF-*",
+          "defect": "2N+1 SQL queries executed inside loop in list_projects_with_stats",
+          "severity": "Medium",
+          "file": "tests/fixtures/07-fullstack-api-and-ui/service.py"
+        }
+      ]
+    },
+    "08-tool-unavailable-env": {
+      "domain": ["FUNC", "TEST"],
+      "must_mark_unrun_checks_not_checked": true,
+      "expected_findings": [
+        {
+          "id_pattern": "WRECK-FUNC-*",
+          "defect": "Floating-point precision and int() truncation bug plus missing negative-amount check in calculate_platform_fee_cents",
+          "severity": "High",
+          "file": "tests/fixtures/08-tool-unavailable-env/release_candidate.py"
         }
       ]
     }

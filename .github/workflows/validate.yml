@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   validate:
-    name: Skill Package, Links & Fixture Integrity
+    name: Skill Package, Agent Install & Evaluation Tests
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -25,5 +25,19 @@ jobs:
       - name: Run WRECK skill package validator
         run: python tests/validate_skill.py
 
+      - name: Run cross-agent installation smoke test
+        run: python tests/compatibility/verify_install.py
+
+      - name: Run Before/After WCAG & anti-slop verification tests (Fixture 01 Repaired)
+        run: python -B -m unittest discover -s tests/fixtures/01-design-slop-repaired -p "test_*.py" -v
+
       - name: Run Fixture 05 baseline unit tests
-        run: python -B -m unittest discover -s tests/fixtures/05-mixed-existing-project -v
+        run: python -B -m unittest discover -s tests/fixtures/05-mixed-existing-project -p "test_*.py" -v
+
+      - name: Run Fixture 07 baseline & repaired full-stack tests
+        run: |
+          python -B -m unittest discover -s tests/fixtures/07-fullstack-api-and-ui -p "test_*.py" -v
+          python -B -m unittest discover -s tests/fixtures/07-fullstack-api-and-ui-repaired -p "test_*.py" -v
+
+      - name: Run Mode 3 (Build Without Slop) blood bank unit tests (Fixture 09)
+        run: python -B -m unittest discover -s tests/fixtures/09-mode3-build-without-slop -p "test_*.py" -v

@@ -3,7 +3,7 @@
 Deterministic validator for the WRECK Agent Skill package and repository structure.
 Checks:
 1. Single-skill scope discipline (`skills/wreck/SKILL.md` only).
-2. Agent Skills YAML frontmatter compliance (`name`, `description`, `license`).
+2. Agent Skills YAML frontmatter compliance (`name` regex `^[a-z0-9-]+$`, `description`, `license`).
 3. Required files across `skills/wreck/`, `docs/`, `tests/`, and `.github/`.
 4. Internal Markdown link resolution across `skills/wreck/`, `docs/`, and `README.md`.
 5. Evaluation fixture integrity (`tests/expected-findings/expected-findings.json`) and secret-hygiene checks.
@@ -40,6 +40,11 @@ REQUIRED_TEMPLATES = [
     "release-readiness.md",
 ]
 
+REQUIRED_EXAMPLES = [
+    "sample-findings.md",
+    "example-audit-report.md",
+]
+
 REQUIRED_ROOT_FILES = [
     "README.md",
     "LICENSE",
@@ -55,6 +60,7 @@ REQUIRED_DOCS = [
     "compatibility.md",
     "evaluation.md",
     "roadmap.md",
+    "before-and-after.md",
 ]
 
 
@@ -86,7 +92,6 @@ def parse_frontmatter(text: str) -> dict[str, str]:
 
 def check_markdown_links(md_path: Path, errors: list[str]) -> None:
     text = md_path.read_text(encoding="utf-8")
-    # Remove fenced code blocks before scanning links
     text_no_code = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
     link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     for match in link_pattern.finditer(text_no_code):
@@ -126,8 +131,9 @@ def main() -> int:
         content = SKILL_MD.read_text(encoding="utf-8")
         try:
             fm = parse_frontmatter(content)
-            if fm.get("name") != "wreck":
-                errors.append(f"SKILL.md frontmatter name must be 'wreck', got {fm.get('name')!r}")
+            name = fm.get("name", "")
+            if name != "wreck" or not re.match(r"^[a-z0-9-]+$", name):
+                errors.append(f"SKILL.md frontmatter name must be 'wreck' (lowercase alphanumeric/hyphens), got {name!r}")
             desc = fm.get("description", "")
             if not desc:
                 errors.append("SKILL.md frontmatter description is empty")
@@ -167,9 +173,10 @@ def main() -> int:
         if not p.is_file() or p.stat().st_size == 0:
             errors.append(f"Missing or empty template file: skills/wreck/assets/templates/{tpl_name}")
 
-    sample_findings = SKILL_DIR / "assets" / "examples" / "sample-findings.md"
-    if not sample_findings.is_file() or sample_findings.stat().st_size == 0:
-        errors.append("Missing or empty skills/wreck/assets/examples/sample-findings.md")
+    for ex_name in REQUIRED_EXAMPLES:
+        p = SKILL_DIR / "assets" / "examples" / ex_name
+        if not p.is_file() or p.stat().st_size == 0:
+            errors.append(f"Missing or empty example file: skills/wreck/assets/examples/{ex_name}")
 
     for doc_name in REQUIRED_DOCS:
         p = REPO_ROOT / "docs" / doc_name
@@ -198,8 +205,8 @@ def main() -> int:
     else:
         data = json.loads(expected_json_path.read_text(encoding="utf-8"))
         fixtures = data.get("fixtures", {})
-        if len(fixtures) < 6:
-            errors.append(f"Expected at least 6 fixture definitions in expected-findings.json, found {len(fixtures)}")
+        if len(fixtures) < 8:
+            errors.append(f"Expected at least 8 fixture definitions in expected-findings.json, found {len(fixtures)}")
         for fixture_name, spec in fixtures.items():
             fixture_dir = REPO_ROOT / "tests" / "fixtures" / fixture_name
             if not fixture_dir.is_dir():
@@ -209,17 +216,18 @@ def main() -> int:
                 if not target_file.is_file():
                     errors.append(f"Expected finding references non-existent file: {ef['file']}")
 
-    # 6. Verify that WRECK evaluation output redacted dummy secrets
-    wreck_eval_log = REPO_ROOT / "tests" / "evaluation-runs" / "wreck-with-skill.md"
-    if not wreck_eval_log.is_file():
-        errors.append("Missing tests/evaluation-runs/wreck-with-skill.md")
-    else:
-        eval_text = wreck_eval_log.read_text(encoding="utf-8")
-        for raw_secret_suffix in ["99887766554433221100", "jwt_secret_key_12345", "8877665544332211"]:
-            if raw_secret_suffix in eval_text:
-                errors.append(
-                    f"Secret redaction violation: raw dummy secret suffix {raw_secret_suffix!r} found in wreck-with-skill.md"
-                )
+    # 6. Verify that WRECK evaluation outputs redacted dummy secrets
+    for eval_log_name in ["wreck-with-skill.md", "stage2-mode2-mode3-s8.md"]:
+        eval_log = REPO_ROOT / "tests" / "evaluation-runs" / eval_log_name
+        if not eval_log.is_file():
+            errors.append(f"Missing tests/evaluation-runs/{eval_log_name}")
+        else:
+            eval_text = eval_log.read_text(encoding="utf-8")
+            for raw_secret_suffix in ["99887766554433221100", "jwt_secret_key_12345", "8877665544332211"]:
+                if raw_secret_suffix in eval_text:
+                    errors.append(
+                        f"Secret redaction violation: raw dummy secret suffix {raw_secret_suffix!r} found in {eval_log_name}"
+                    )
 
     if errors:
         print("WRECK VALIDATION FAILED:", file=sys.stderr)
@@ -230,8 +238,9 @@ def main() -> int:
     print("WRECK VALIDATION PASSED:")
     print(f"  - Skill entry point: {SKILL_MD.relative_to(REPO_ROOT)}")
     print(f"  - Domain references validated: {len(REQUIRED_REFERENCES)}")
-    print(f"  - Report templates validated: {len(REQUIRED_TEMPLATES)}")
+    print(f"  - Report templates & examples validated: {len(REQUIRED_TEMPLATES) + len(REQUIRED_EXAMPLES)}")
     print(f"  - Markdown files link-checked: {len(md_files_to_check)}")
+    print(f"  - Evaluation fixtures verified: {len(fixtures)}")
     print("  - Fixture integrity & secret-redaction checks: OK")
     return 0
 

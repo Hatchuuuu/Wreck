@@ -4,6 +4,23 @@ All notable changes to WRECK will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-11-16
+
+### Added
+
+- **Before & After Demonstration (`docs/before-and-after.md` & `tests/fixtures/01-design-slop-repaired/`):**
+  - Complete repaired Clinical Specimen Dashboard implementation and automated verification suite (`test_repaired_design.py`) proving WCAG 2.2 AA/AAA contrast improvement (`1.32:1` → `8.94:1`), removal of fabricated KPIs/logos, `:focus-visible` outlines, `tabular-nums`, and `@media (prefers-reduced-motion: reduce)`.
+- **Full-Stack Performance, Security & Preservation Fixture (`07-fullstack-api-and-ui` & `07-fullstack-api-and-ui-repaired`):**
+  - Added Scenario S7 and repaired test suite (`test_service.py`) using `sqlite3.Connection.set_trace_callback` to prove `2N+1` queries are reduced to `1` `SELECT` query while enforcing BOLA/IDOR ownership, escaping Stored XSS, wiring accessible HTML controls, and preserving `export_project_summary_csv`.
+- **Tool-Unavailable Release Gate Scenario (`08-tool-unavailable-env`):**
+  - Added Scenario S8 (`release_candidate.py` & `RELEASE_CHECKLIST.md`) evaluating strict `Not checked` verification honesty for unexecuted browser reflow, DAST, 50M-row PostgreSQL, and k6 load checks alongside local `Decimal` fee-rounding defect detection.
+- **Mode 3 ("Build Without Slop") Greenfield Showcase (`09-mode3-build-without-slop`):**
+  - Added `blood_bank_matcher.py` and `test_blood_bank_matcher.py` (`7/7` unit tests passing) demonstrating Mode 3 guardrails and refusal of fabricated `"99.9% AI Synergy Score"` headers and floating-point clinical volume math.
+- **Standalone Example Audit Report (`skills/wreck/assets/examples/example-audit-report.md`).**
+- **Cross-Agent Installation Smoke Test (`tests/compatibility/verify_install.py`):**
+  - Automated verification of self-contained skill installation across `.agents/skills/wreck/` (Codex), `.claude/skills/wreck/` (Claude Code), and `.cursor/skills/wreck/` (Cursor).
+- **Stage 2 Evaluation Log (`tests/evaluation-runs/stage2-mode2-mode3-s8.md`).**
+
 ## [0.1.0] - 2026-11-16
 
 ### Added
@@ -11,20 +28,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Single installable Agent Skill (`skills/wreck/SKILL.md`)** implementing the five core WRECK capabilities: Detect, Challenge, Repair, Prevent, and Verify.
 - **Operating modes:** Existing-project audit, Audit and repair, Build without slop, Targeted review, and Final quality gate.
 - **Domain reference library (`skills/wreck/references/`):**
-  - `operating-workflow.md` — Reconnaissance, baseline checks, routing, and incremental change execution.
-  - `audit-methodology.md` — Severity (`Critical` to `Informational`), confidence (`High`, `Medium`, `Low`), `WRECK-<DOM>-<NNN>` schema, and priority order.
-  - `anti-ai-slop-design.md` — Context-aware visual hierarchy, typography, spacing, color, motion, and anti-slop pattern detection.
-  - `ui-ux-functionality.md` — End-to-end user workflow inspection, dead-control detection, form validation, and state coverage.
-  - `security-engineering.md` — OWASP Top 10:2025 and OWASP ASVS 5.0.0-aligned security review and safe remediation guidance.
-  - `architecture-and-code-quality.md` — Module boundaries, coupling, data integrity, error handling, and anti-overengineering rules.
-  - `testing-and-reliability.md` — Meaningful assertions, negative/authorization tests, regression tests, and anti-mocking-away-behavior rules.
-  - `accessibility-and-performance.md` — WCAG 2.2 AA baseline checks and evidence-driven performance analysis.
-  - `repair-safety.md` — Safe-by-default repair boundaries, untrusted content handling, secret redaction, and approval gates.
-  - `reporting.md` — Explicit verification states (`Passed`, `Failed`, `Needs review`, `Not checked`, `Not applicable`) and anti-arbitrary-score rules.
+  - `operating-workflow.md`, `audit-methodology.md`, `anti-ai-slop-design.md`, `ui-ux-functionality.md`, `security-engineering.md`, `architecture-and-code-quality.md`, `testing-and-reliability.md`, `accessibility-and-performance.md`, `repair-safety.md`, and `reporting.md`.
 - **Report templates and examples (`skills/wreck/assets/`):**
   - `templates/audit-report.md`, `templates/repair-plan.md`, `templates/design-review.md`, `templates/release-readiness.md`, and `examples/sample-findings.md`.
-- **Evaluation suite (`tests/`):**
-  - Controlled fixtures covering design slop, dead UX/fake functionality, security vulnerabilities, poor architecture, mixed-quality code preservation, adversarial prompt injection, and tool-unavailable scenarios.
-  - Expected findings, scenario prompts, baseline vs. WRECK evaluation runs, and deterministic package validator (`tests/validate_skill.py`).
-- **Project documentation (`docs/`) and GitHub governance (`.github/`):**
-  - `docs/methodology.md`, `docs/compatibility.md`, `docs/evaluation.md`, `docs/roadmap.md`, and CI validation workflow.
+- **Initial Evaluation suite (`tests/fixtures/01`–`06`), RED/GREEN evaluation runs, and deterministic validator (`tests/validate_skill.py`).**

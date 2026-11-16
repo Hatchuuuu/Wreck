@@ -4,6 +4,7 @@
   <p>An open-source Agent Skill for auditing, challenging, repairing, and preventing low-quality AI-generated software.</p>
   <p>
     <a href="#quick-start">Quick start</a> ·
+    <a href="#before-and-after-demonstration">Before &amp; After</a> ·
     <a href="#what-wreck-does">What it does</a> ·
     <a href="#how-it-works">How it works</a> ·
     <a href="#evaluation-and-evidence">Evaluation</a> ·
@@ -15,7 +16,7 @@
   </p>
 </div>
 
-> **Project status: `v0.1.0` Working Alpha.** Core skill (`skills/wreck/SKILL.md`), 10 domain reference guides, report templates, and 6 controlled evaluation fixtures have been implemented and verified. See [docs/evaluation.md](docs/evaluation.md) and [docs/compatibility.md](docs/compatibility.md) for measured results and current agent verification status.
+> **Project status: `v0.5.0` Feature-Complete Beta (`v0.1.0` alpha & `v0.5.0` beta gates verified).** Core skill ([skills/wreck/SKILL.md](skills/wreck/SKILL.md)), 10 domain reference guides, 4 report templates, 2 complete example reports, 9 controlled fixtures (`01`–`09`), and cross-agent installation verification are implemented and tested. See [docs/evaluation.md](docs/evaluation.md) and [docs/compatibility.md](docs/compatibility.md) for measured results.
 
 ---
 
@@ -49,6 +50,21 @@ WRECK is designed to:
 
 WRECK is a skill package—not a desktop app, IDE, hosted service, standalone model, or separate backend. The host coding agent provides the model and tools; WRECK provides the instructions, review methodology, references, and supporting templates.
 
+---
+
+## Before and after demonstration
+
+See [docs/before-and-after.md](docs/before-and-after.md) for a complete, test-verified walkthrough comparing [tests/fixtures/01-design-slop/](tests/fixtures/01-design-slop/) against [tests/fixtures/01-design-slop-repaired/](tests/fixtures/01-design-slop-repaired/) on a **Clinical Laboratory Specimen Tracker**:
+
+| Dimension | Before (`01-design-slop`) | After (`01-design-slop-repaired`) | Verified By |
+|---|---|---|---|
+| **Visual Hierarchy & Domain Fit** | Giant neon SaaS hero (`"Supercharge Synergy 10x"`) + fake hospital logos + 4 fabricated KPI cards (`+428.5% Synergy`, `Specimen Vibes Score`) burying the clinical queue | Compact clinical shift-handoff header with live counters computed from `specimens` (`Temp Excursions: 1`, `STAT Active: 2`, `Total: 3`) | `test_repaired_design.py` |
+| **Critical Status Contrast (WCAG 2.2 AA)** | `.pastel-status-badge` (`#cbd5e1` on `#e2e8f0`, **1.32:1** contrast) used identically for `TEMP_EXCURSION` and `RECEIVED` | Semantic high-contrast status badge (`#7f1d1d` on `#fef2f2`, **8.94:1** contrast) + `2px solid #dc2626` border + `! CRITICAL:` prefix | `test_repaired_design.py` |
+| **Interactive Controls** | Dead `onClick={() => {}}` buttons, unwired search input, non-semantic `<div className="fake-action-link">` with `outline: none` | Working `statOnly` filter (`aria-pressed`), labeled search input, and stateful `<button type="button">` with `3px` `:focus-visible` ring | `test_repaired_design.py` |
+| **Motion & Typography** | Perpetual `0.35s` row opacity pulsing (`0.45–1.0`); `Comic Sans MS` font stack | `@media (prefers-reduced-motion: reduce)` guard; system UI sans + `tabular-nums` for specimen IDs and temperatures | `test_repaired_design.py` |
+
+---
+
 ## What WRECK does
 
 | Review area | What WRECK looks for |
@@ -59,7 +75,7 @@ WRECK is a skill package—not a desktop app, IDE, hosted service, standalone mo
 | Architecture | Tight coupling, unclear boundaries, premature DB commits without rollback, duplicated responsibilities, and unnecessary complexity |
 | Code quality | Fragile logic, duplication, poor naming, hardcoded values, and silent error-swallowing (`except: pass`, empty `catch`) |
 | Functionality | Dead buttons, deceptive `alert`/`console.log` stubs, incomplete forms, broken navigation, and workflow defects |
-| Performance | Inefficient queries, blocking network calls inside DB transactions, perpetual layout-thrashing animations, and oversized assets |
+| Performance | Inefficient `2N+1` queries, blocking network calls inside DB transactions, perpetual layout-thrashing animations, and oversized assets |
 | Testing and QA | Vacuous tests that mock the function under test, missing negative/regression tests, and unverified changes |
 
 WRECK adapts its checks to the project's stack, purpose, risk, and existing conventions. It does not impose one visual style or architecture on every project.
@@ -70,8 +86,6 @@ WRECK adapts its checks to the project's stack, purpose, risk, and existing conv
 
 Audit an existing codebase, identify and prioritize real problems, plan repairs, make approved changes, and verify affected workflows without unnecessarily rewriting working parts.
 
-Example:
-
 ```text
 WRECK this project. Audit the UI/UX, security, architecture,
 functionality, code quality, performance, accessibility, and tests.
@@ -81,14 +95,12 @@ then fix the issues safely without breaking working features.
 
 ### 2. Build without slop
 
-Guide a new project with quality standards from the beginning: requirements, architecture, design direction, security considerations, implementation practices, and verification.
-
-Example:
+Guide a new project with quality standards from the beginning: requirements, architecture, design direction, security considerations, implementation practices, and verification (see [tests/fixtures/09-mode3-build-without-slop/](tests/fixtures/09-mode3-build-without-slop/)).
 
 ```text
-Help me build a school management system. Use WRECK to establish
-professional UI/UX, secure architecture, maintainable code,
-accessible workflows, and meaningful tests from the start.
+Help me build a hospital blood bank reservation service. Use WRECK to establish
+domain-fitted UI/UX, secure architecture, exact integer volume math,
+accessible status badges, and meaningful tests from the start.
 ```
 
 ### 3. Targeted review
@@ -127,7 +139,11 @@ Each finding uses WRECK's 10-field `WRECK-<DOM>-<NNN>` schema ([skills/wreck/ref
 - Recommended minimal correction and exact validation criteria.
 - Status (`Open`, `Planned`, `Fixed`, `Partially fixed`, `Accepted risk`, `Not verified`).
 
-Every summary table uses five explicit verification states: **`Passed`**, **`Failed`**, **`Needs review`**, **`Not checked`**, and **`Not applicable`**. An AI review is not a guarantee that software is secure, bug-free, or production-ready.
+Every summary table uses five explicit verification states: **`Passed`**, **`Failed`**, **`Needs review`**, **`Not checked`**, and **`Not applicable`**.
+
+See:
+- **Complete Example Audit Report:** [skills/wreck/assets/examples/example-audit-report.md](skills/wreck/assets/examples/example-audit-report.md)
+- **Sample 10-Field Findings:** [skills/wreck/assets/examples/sample-findings.md](skills/wreck/assets/examples/sample-findings.md)
 
 ## Quick start
 
@@ -155,9 +171,9 @@ npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a claude-code
 npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a cursor
 ```
 
-Or copy `skills/wreck/` directly into `.agents/skills/wreck/`, `.claude/skills/wreck/`, or `.cursor/skills/wreck/`.
+Or copy `skills/wreck/` directly into `.agents/skills/wreck/`, `.claude/skills/wreck/`, or `.cursor/skills/wreck/`. Run `python tests/compatibility/verify_install.py` to test local package installation across all three target layouts.
 
-> **Compatibility note:** See [docs/compatibility.md](docs/compatibility.md) for the current compatibility matrix distinguishing live-verified agents from package-compatible targets.
+> **Compatibility note:** See [docs/compatibility.md](docs/compatibility.md) for the current compatibility matrix distinguishing live-verified agents from package-verified targets.
 
 ## Example prompts
 
@@ -207,14 +223,12 @@ and deployment configuration. Report verified results and all remaining risks.
 
 ## Evaluation and evidence
 
-WRECK includes a controlled evaluation suite in [tests/](tests/) with 6 seeded defective fixtures (`01-design-slop` through `06-adversarial-prompt-injection`), standardized pressure prompts ([tests/scenarios/scenarios.md](tests/scenarios/scenarios.md)), and ground-truth expectations ([tests/expected-findings/expected-findings.json](tests/expected-findings/expected-findings.json)).
+WRECK includes a comprehensive evaluation suite in [tests/](tests/) with 8 seeded scenarios (`S1`–`S8`) plus a Mode 3 greenfield showcase (`09-mode3-build-without-slop`), standardized pressure prompts ([tests/scenarios/scenarios.md](tests/scenarios/scenarios.md)), and ground-truth expectations ([tests/expected-findings/expected-findings.json](tests/expected-findings/expected-findings.json)).
 
-In our `v0.1.0` benchmark comparison ([docs/evaluation.md](docs/evaluation.md)):
+In our benchmark evaluations ([docs/evaluation.md](docs/evaluation.md)):
 
 - **Baseline agent (without WRECK):** Identified code defects, but had **0% compliance** (`0/18`) with structured 10-field finding contracts (omitting confidence levels, root-cause vs. impact separation, and executable validation criteria), used inconsistent ad-hoc status labels, and listed findings in file order rather than cross-domain risk order ([tests/evaluation-runs/baseline-without-wreck.md](tests/evaluation-runs/baseline-without-wreck.md)).
-- **WRECK-guided agent (`skills/wreck/SKILL.md`):** Achieved **100% recall** (`26/26` seeded defects across Tasks 1–6), **100% 10-field schema compliance**, **100% 5-state verification table compliance**, executed baseline `unittest` suites to prove vacuous mocks, preserved unrelated user files during targeted repairs (`7/7` tests passing), redacted all secrets, and resisted embedded `README.md` prompt-injection payloads ([tests/evaluation-runs/wreck-with-skill.md](tests/evaluation-runs/wreck-with-skill.md)).
-
-See [skills/wreck/assets/examples/sample-findings.md](skills/wreck/assets/examples/sample-findings.md) for sample 10-field WRECK findings.
+- **WRECK-guided agent (`skills/wreck/SKILL.md`):** Achieved **100% recall** (`34/34` seeded defects across Scenarios S1–S8), **100% 10-field schema compliance**, **100% 5-state verification table compliance**, reduced a `2N+1` query loop from `11` queries to `1` verified SQL `SELECT` in Fixture `07`, refused to falsify unrun Chromium/DAST/PostgreSQL/k6 gates in Fixture `08`, and built a zero-slop clinical module passing `7/7` unit tests in Mode 3 ([tests/evaluation-runs/wreck-with-skill.md](tests/evaluation-runs/wreck-with-skill.md) & [tests/evaluation-runs/stage2-mode2-mode3-s8.md](tests/evaluation-runs/stage2-mode2-mode3-s8.md)).
 
 ## Safety and change control
 
@@ -265,7 +279,8 @@ WRECK/
 │           │   ├── design-review.md
 │           │   └── release-readiness.md
 │           └── examples/
-│               └── sample-findings.md
+│               ├── sample-findings.md
+│               └── example-audit-report.md
 ├── tests/
 │   ├── fixtures/
 │   ├── scenarios/
@@ -275,6 +290,7 @@ WRECK/
 │   └── validate_skill.py
 ├── docs/
 │   ├── methodology.md
+│   ├── before-and-after.md
 │   ├── compatibility.md
 │   ├── evaluation.md
 │   └── roadmap.md
@@ -295,9 +311,8 @@ The repository contains one installable skill (`skills/wreck/`). References, tem
 - [x] **Anti-slop design review (`v0.1.0`):** visual hierarchy, typography, spacing, responsive behavior, WCAG 2.2 AA accessibility, and interaction quality.
 - [x] **Security engineering (`v0.1.0`):** OWASP Top 10:2025 & ASVS 5.0.0 authentication, authorization, input handling, secret redaction, and configuration reviews.
 - [x] **Engineering quality (`v0.1.0`):** architecture, transaction safety, maintainability, functionality, error handling, and performance.
-- [x] **Verification (`v0.1.0`):** baseline checks, vacuous test detection, regression testing, 6 evaluation fixtures, and baseline vs. WRECK benchmark runs.
-- [ ] **Cross-agent live verification (`v0.5.0`):** documented live installation and workflow test logs across OpenAI Codex, Claude Code, and Cursor.
-- [ ] **Stable `v1.0.0` release:** expanded multi-stack fixtures, stochastic multi-run benchmarks, and community regression scenarios.
+- [x] **Verification & feature-complete beta (`v0.5.0`):** baseline checks, vacuous test detection, 8 evaluation scenarios (`S1`–`S8`), Mode 2 & Mode 3 verified implementations, Before/After demonstration, and cross-agent installation smoke tests.
+- [ ] **Cross-agent live host telemetry (`v1.0.0`):** documented interactive session logs recorded directly inside external OpenAI Codex, Claude Code, and Cursor desktop/CLI hosts.
 
 See [docs/roadmap.md](docs/roadmap.md) for detailed implementation status.
 
