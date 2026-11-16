@@ -15,6 +15,7 @@ import json
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SKILL_DIR = REPO_ROOT / "skills" / "wreck"
@@ -68,14 +69,22 @@ REQUIRED_DOCS = [
     "before-and-after.md",
 ]
 
+REQUIRED_GITHUB_FILES = [
+    ".github/workflows/validate.yml",
+    ".github/PULL_REQUEST_TEMPLATE.md",
+    ".github/ISSUE_TEMPLATE/bug_or_false_positive.md",
+    ".github/ISSUE_TEMPLATE/missed_defect_scenario.md",
+]
+
 
 def parse_frontmatter(text: str) -> dict[str, str]:
-    if not text.startswith("---\n"):
+    normalized = text.replace("\r\n", "\n")
+    if not normalized.startswith("---\n"):
         raise ValueError("SKILL.md must begin with YAML frontmatter delimiter '---'")
-    end_idx = text.find("\n---\n", 4)
+    end_idx = normalized.find("\n---\n", 4)
     if end_idx == -1:
         raise ValueError("SKILL.md is missing closing YAML frontmatter delimiter '---'")
-    raw_yaml = text[4:end_idx]
+    raw_yaml = normalized[4:end_idx]
     data: dict[str, str] = {}
     current_key: str | None = None
     for line in raw_yaml.splitlines():
@@ -99,8 +108,10 @@ def check_markdown_links(md_path: Path, errors: list[str]) -> None:
     text = md_path.read_text(encoding="utf-8")
     text_no_code = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
     link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
-    for match in link_pattern.finditer(text_no_code):
-        target = match.group(1).strip()
+    img_pattern = re.compile(r'<img\s+[^>]*src=["\']([^"\']+)["\']', re.IGNORECASE)
+    targets = [m.group(1).strip() for m in link_pattern.finditer(text_no_code)]
+    targets.extend(m.group(1).strip() for m in img_pattern.finditer(text_no_code))
+    for target in targets:
         if (
             target.startswith("http://")
             or target.startswith("https://")
@@ -115,6 +126,46 @@ def check_markdown_links(md_path: Path, errors: list[str]) -> None:
         if not resolved.exists():
             rel_src = md_path.relative_to(REPO_ROOT)
             errors.append(f"Broken relative link in {rel_src}: '{target}' -> {resolved} does not exist")
+
+
+def _collect_skill_file_map(skill_root: Path) -> dict[str, bytes]:
+    ignored_names = {"__pycache__", ".DS_Store"}
+    file_map: dict[str, bytes] = {}
+    for p in sorted(skill_root.rglob("*")):
+        rel = p.relative_to(skill_root)
+        if any(part in ignored_names for part in rel.parts) or p.suffix == ".pyc":
+            continue
+        if p.is_file():
+            file_map[rel.as_posix()] = p.read_bytes()
+    return file_map
+
+
+def check_agent_mirror_sync(errors: list[str]) -> int:
+    """Verify every pre-populated project agent directory matches canonical skills/wreck/."""
+    scripts_dir = str(SKILL_DIR / "scripts")
+    if scripts_dir not in sys.path:
+        sys.path.insert(0, scripts_dir)
+    import install_skill
+
+    canonical = _collect_skill_file_map(SKILL_DIR)
+    project_rel_paths = sorted(
+        {p for proj_paths, _ in install_skill.AGENT_PATHS.values() for p in proj_paths},
+        key=lambda p: p.as_posix(),
+    )
+    for rel_dir in project_rel_paths:
+        mirror_dir = REPO_ROOT / rel_dir
+        if not mirror_dir.is_dir():
+            errors.append(
+                f"Missing project-level agent skill directory: {rel_dir.as_posix()} "
+                "(run `python skills/wreck/scripts/install_skill.py --agent all --target-dir .`)"
+            )
+            continue
+        if _collect_skill_file_map(mirror_dir) != canonical:
+            errors.append(
+                f"Agent skill mirror out of sync with skills/wreck/: {rel_dir.as_posix()} "
+                "(run `python skills/wreck/scripts/install_skill.py --agent all --target-dir .`)"
+            )
+    return len(project_rel_paths)
 
 
 def main() -> int:
@@ -198,6 +249,22 @@ def main() -> int:
         if not p.is_file() or p.stat().st_size == 0:
             errors.append(f"Missing or empty root file: {root_file}")
 
+    for gh_file in REQUIRED_GITHUB_FILES:
+        p = REPO_ROOT / gh_file
+        if not p.is_file() or p.stat().st_size == 0:
+            errors.append(f"Missing or empty GitHub workflow/template file: {gh_file}")
+
+    scenarios_md = REPO_ROOT / "tests" / "scenarios" / "scenarios.md"
+    if not scenarios_md.is_file():
+        errors.append("Missing tests/scenarios/scenarios.md")
+    else:
+        scenario_ids = re.findall(r"^##\s+Scenario\s+(S\d+)\b", scenarios_md.read_text(encoding="utf-8"), flags=re.MULTILINE)
+        seen_ids: set[str] = set()
+        for sid in scenario_ids:
+            if sid in seen_ids:
+                errors.append(f"Duplicate scenario heading in tests/scenarios/scenarios.md: Scenario {sid}")
+            seen_ids.add(sid)
+
     # 4. Validate relative links in markdown files
     md_files_to_check = (
         list(SKILL_DIR.rglob("*.md"))
@@ -210,6 +277,7 @@ def main() -> int:
 
     # 5. Validate expected-findings.json and fixture integrity
     expected_json_path = REPO_ROOT / "tests" / "expected-findings" / "expected-findings.json"
+    fixtures: dict[str, Any] = {}
     if not expected_json_path.is_file():
         errors.append("Missing tests/expected-findings/expected-findings.json")
     else:
@@ -239,6 +307,9 @@ def main() -> int:
                         f"Secret redaction violation: raw dummy secret suffix {raw_secret_suffix!r} found in {eval_log_name}"
                     )
 
+    # 7. Verify all pre-populated project agent mirrors stay in sync with skills/wreck/
+    agent_mirrors_checked = check_agent_mirror_sync(errors)
+
     if errors:
         print("WRECK VALIDATION FAILED:", file=sys.stderr)
         for err in errors:
@@ -246,11 +317,12 @@ def main() -> int:
         return 1
 
     print("WRECK VALIDATION PASSED:")
-    print(f"  - Skill entry point: {SKILL_MD.relative_to(REPO_ROOT)}")
+    print(f"  - Skill entry point: {SKILL_MD.relative_to(REPO_ROOT).as_posix()}")
     print(f"  - Domain references validated: {len(REQUIRED_REFERENCES)}")
     print(f"  - Report templates & examples validated: {len(REQUIRED_TEMPLATES) + len(REQUIRED_EXAMPLES)}")
     print(f"  - Markdown files link-checked: {len(md_files_to_check)}")
     print(f"  - Evaluation fixtures verified: {len(fixtures)}")
+    print(f"  - Project agent mirrors synced: {agent_mirrors_checked}")
     print("  - Fixture integrity & secret-redaction checks: OK")
     return 0
 
