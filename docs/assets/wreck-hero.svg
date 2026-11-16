@@ -48,11 +48,11 @@
   <text x="512" y="91" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#34d399">CI &amp; 10 AGENTS READY</text>
 
   <text x="172" y="134" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#f59e0b" letter-spacing="0.6">DESTROY AI SLOP. DEMAND BETTER SOFTWARE.</text>
-  <text x="172" y="158" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" fill="#cbd5e1">Evidence-driven engineering skill to detect, challenge, repair, prevent, and verify software across</text>
-  <text x="172" y="177" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f8fafc">Claude Code · OpenAI Codex · OpenCode · Gemini CLI · Antigravity · Cursor · Copilot · Windsurf · Cline · Roo</text>
+  <text x="172" y="157" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" fill="#cbd5e1">Evidence-driven engineering skill to detect, challenge, repair, prevent, and verify software across</text>
+  <text x="172" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#f8fafc">Claude Code · OpenAI Codex · OpenCode · Gemini CLI · Antigravity · Cursor · Copilot · Windsurf · Cline · Roo</text>
 
-  <rect x="36" y="198" width="516" height="102" rx="10" fill="url(#termGrad)" stroke="#263347" stroke-width="1.2"/>
-  <rect x="36" y="198" width="516" height="24" rx="10" fill="#131c2b"/>
+  <rect x="36" y="198" width="496" height="102" rx="10" fill="url(#termGrad)" stroke="#263347" stroke-width="1.2"/>
+  <rect x="36" y="198" width="496" height="24" rx="10" fill="#131c2b"/>
   <circle cx="52" cy="210" r="4" fill="#ef4444"/>
   <circle cx="65" cy="210" r="4" fill="#f59e0b"/>
   <circle cx="78" cy="210" r="4" fill="#10b981"/>
@@ -64,23 +64,23 @@
   <text x="52" y="270" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#38bdf8">$</text>
   <text x="68" y="270" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="12" fill="#cbd5e1">python skills/wreck/scripts/install_skill.py --agent all</text>
 
-  <text x="52" y="290" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b"># Pre-populated in .agents/ .claude/ .codex/ .opencode/ .gemini/ .cursor/ .github/ .windsurf/ .cline/ .roo/</text>
+  <text x="52" y="290" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b"># Synced across 10 dirs: .agents .claude .codex .opencode .gemini .cursor ...</text>
 
-  <g transform="translate(568, 198)">
-    <rect x="0" y="0" width="134" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
-    <text x="14" y="19" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">DEFECT RECALL</text>
-    <text x="14" y="38" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="800" fill="#10b981">34/34 (100%)</text>
+  <g transform="translate(548, 198)">
+    <rect x="0" y="0" width="144" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="12" y="18" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">DEFECT RECALL</text>
+    <text x="12" y="38" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="800" fill="#10b981">34/34 (100%)</text>
 
-    <rect x="142" y="0" width="134" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
-    <text x="156" y="19" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">AGENT TARGETS</text>
-    <text x="156" y="38" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="800" fill="#38bdf8">10 SYNCED</text>
+    <rect x="152" y="0" width="144" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="164" y="18" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">AGENT TARGETS</text>
+    <text x="164" y="38" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="800" fill="#38bdf8">10 SYNCED</text>
 
-    <rect x="0" y="55" width="134" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
-    <text x="14" y="74" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">QUALITY DOMAINS</text>
-    <text x="14" y="93" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="800" fill="#f59e0b">9 GUIDES</text>
+    <rect x="0" y="55" width="144" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="12" y="73" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">QUALITY DOMAINS</text>
+    <text x="12" y="93" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="800" fill="#f59e0b">9 GUIDES</text>
 
-    <rect x="142" y="55" width="134" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
-    <text x="156" y="74" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">TEST SUITE</text>
-    <text x="156" y="93" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="17" font-weight="800" fill="#f8fafc">23/23 PASS</text>
+    <rect x="152" y="55" width="144" height="47" rx="8" fill="#0c121c" stroke="#1e293b" stroke-width="1.2"/>
+    <text x="164" y="73" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">TEST SUITE</text>
+    <text x="164" y="93" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="15.5" font-weight="800" fill="#f8fafc">23/23 PASS</text>
   </g>
 </svg>

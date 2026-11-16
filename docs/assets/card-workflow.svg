@@ -11,7 +11,7 @@
     <text x="14" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Recon &amp; Git Guard</text>
     <text x="14" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">wreck_recon.py detects</text>
     <text x="14" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">stack, dirty files &amp;</text>
-    <text x="14" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">[REDACTED] leads.</text>
+    <text x="14" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#cbd5e1">[REDACTED] leads.</text>
 
     <text x="158" y="64" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#475569">→</text>
 
@@ -20,7 +20,7 @@
     <text x="184" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Selective Load</text>
     <text x="184" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Lazy-loads only needed</text>
     <text x="184" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">guides from 10 domain</text>
-    <text x="184" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">references/*.md.</text>
+    <text x="184" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#cbd5e1">references/*.md.</text>
 
     <text x="328" y="64" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#475569">→</text>
 
@@ -29,7 +29,7 @@
     <text x="354" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">10-Field Audit</text>
     <text x="354" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Every finding cites</text>
     <text x="354" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">evidence, root cause,</text>
-    <text x="354" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">impact &amp; fix criteria.</text>
+    <text x="354" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#cbd5e1">impact &amp; fix criteria.</text>
 
     <text x="498" y="64" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#475569">→</text>
 
@@ -38,7 +38,7 @@
     <text x="524" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">Minimal Repair</text>
     <text x="524" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Fixes root causes in</text>
     <text x="524" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">dependency batches;</text>
-    <text x="524" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">adds regression tests.</text>
+    <text x="524" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#cbd5e1">adds regression tests.</text>
 
     <text x="668" y="64" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="14" font-weight="700" fill="#475569">→</text>
 
@@ -47,7 +47,7 @@
     <text x="694" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#f8fafc">5-State Gate</text>
     <text x="694" y="67" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Reports exact status</text>
     <text x="694" y="83" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">per check without</text>
-    <text x="694" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">faking offline tools.</text>
+    <text x="694" y="99" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#cbd5e1">faking offline tools.</text>
   </g>
 
   <g transform="translate(24, 210)">

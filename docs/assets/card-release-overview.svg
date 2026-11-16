@@ -53,5 +53,5 @@
   </g>
 
   <rect x="24" y="224" width="832" height="28" rx="6" fill="#0c121c" stroke="#1e293b" stroke-width="1"/>
-  <text x="40" y="242" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#94a3b8">PACKAGE CONTENTS // <tspan fill="#f8fafc" font-weight="700">1</tspan> SKILL.md · <tspan fill="#f8fafc" font-weight="700">10</tspan> Domain References · <tspan fill="#f8fafc" font-weight="700">4</tspan> Report Templates · <tspan fill="#f8fafc" font-weight="700">2</tspan> Worked Reports · <tspan fill="#f8fafc" font-weight="700">2</tspan> Zero-Dep Python Scripts · <tspan fill="#f8fafc" font-weight="700">9</tspan> Eval Fixtures</text>
+  <text x="40" y="242" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">PACKAGE // <tspan fill="#f8fafc" font-weight="700">1</tspan> SKILL.md · <tspan fill="#f8fafc" font-weight="700">10</tspan> References · <tspan fill="#f8fafc" font-weight="700">4</tspan> Templates · <tspan fill="#f8fafc" font-weight="700">2</tspan> Worked Reports · <tspan fill="#f8fafc" font-weight="700">2</tspan> Python Scripts · <tspan fill="#f8fafc" font-weight="700">9</tspan> Eval Fixtures</text>
 </svg>

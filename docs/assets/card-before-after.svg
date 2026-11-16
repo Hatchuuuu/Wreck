@@ -35,7 +35,7 @@
 
     <rect x="16" y="48" width="370" height="54" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
     <text x="28" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Clinical Laboratory Specimen Accessioning</text>
-    <text x="28" y="90" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">✓ Derived counts from live array (Total / STAT / Excursion)</text>
+    <text x="28" y="90" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">✓ Derived from live array (Total / STAT / Excursion)</text>
 
     <rect x="16" y="112" width="178" height="46" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
     <text x="26" y="131" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#7f1d1d">[!] TEMP EXCURSION (1)</text>
