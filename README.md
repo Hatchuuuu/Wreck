@@ -84,9 +84,19 @@ Walk through the full test-verified comparison in [docs/before-and-after.md](doc
 
 ## What WRECK checks
 
-<p align="center">
-  <img src="docs/assets/card-domains.svg" width="880" alt="9 quality domains audited by WRECK" />
-</p>
+Every domain below is backed by a dedicated guide in `skills/wreck/references/` loaded selectively on demand:
+
+| ID | Domain | What Is Verified | Reference Guide |
+|---|---|---|---|
+| `SEC` | **Security &amp; Privacy** | BOLA/IDOR ownership checks, SQL/command injection, XSS escaping, Server Action auth, `[REDACTED]` secrets | [security-engineering.md](skills/wreck/references/security-engineering.md) |
+| `ARCH` | **Architecture &amp; Data** | Premature commits, DB locks held across HTTP calls, split-brain math, unnecessary abstraction | [architecture-and-code-quality.md](skills/wreck/references/architecture-and-code-quality.md) |
+| `UX` | **Workflows &amp; State** | Dead event handlers, `alert()` stubs, unwired filters, loading / empty / error / disabled states | [ui-ux-functionality.md](skills/wreck/references/ui-ux-functionality.md) |
+| `FUNC` | **Business Logic** | Invariant enforcement, integer/`Decimal` vs float rounding defects, preserving existing behavior | [ui-ux-functionality.md](skills/wreck/references/ui-ux-functionality.md) |
+| `CODE` | **Code Quality** | Silent `except: pass` / empty `catch`, hardcoded environment paths, missing timeouts &amp; error handling | [architecture-and-code-quality.md](skills/wreck/references/architecture-and-code-quality.md) |
+| `TEST` | **Test Integrity** | Vacuous `assert True` or self-mocked unit tests, missing negative boundary &amp; regression tests | [testing-and-reliability.md](skills/wreck/references/testing-and-reliability.md) |
+| `A11Y` | **Accessibility** | WCAG 2.2 AA contrast (`&gt;= 4.5:1`), semantic controls, `:focus-visible`, `prefers-reduced-motion` | [accessibility-and-performance.md](skills/wreck/references/accessibility-and-performance.md) |
+| `UI` | **Visual Hierarchy** | Domain-mismatched templates, fabricated KPIs/logos, spacing/token drift, missing `tabular-nums` | [anti-ai-slop-design.md](skills/wreck/references/anti-ai-slop-design.md) |
+| `PERF` | **Performance** | `2N+1` SQL loops (`11 -> 1` in Fixture `07`), blocking I/O, unvirtualized heavy tables | [accessibility-and-performance.md](skills/wreck/references/accessibility-and-performance.md) |
 
 ---
 
