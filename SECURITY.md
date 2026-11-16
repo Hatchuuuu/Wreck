@@ -15,8 +15,9 @@ However, security issues in an Agent Skill can still cause real harm if they:
 
 | Version | Supported |
 |---|---|
-| `0.5.x` (Beta) | Yes |
-| `0.1.x` (Alpha) | Yes |
+| `1.0.x` (Stable) | Yes |
+| `0.5.x` | Yes |
+| `0.1.x` | No |
 | `< 0.1.0` | No |
 
 ## Reporting a Vulnerability

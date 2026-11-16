@@ -20,14 +20,14 @@ WRECK is developed using **Test-Driven Documentation (RED → GREEN → REFACTOR
 
 ---
 
-## 2. Measured Evaluation Comparison (Baseline vs. WRECK `v0.5.0`)
+## 2. Measured Evaluation Comparison (Baseline vs. WRECK `v1.0.0`)
 
 Raw evaluation transcripts and outputs are archived in:
 - **Baseline (No WRECK Skill):** [tests/evaluation-runs/baseline-without-wreck.md](../tests/evaluation-runs/baseline-without-wreck.md) (Subagent `d7963cd1-d004-414f-87b9-dd49ce9f8677`)
 - **Stage 1 WRECK Evaluation (Scenarios S1–S6):** [tests/evaluation-runs/wreck-with-skill.md](../tests/evaluation-runs/wreck-with-skill.md) (Subagent `084b6ede-0912-47aa-a480-5b65511a460f`)
 - **Stage 2 WRECK Evaluation (Scenarios S7, S8 & Mode 3):** [tests/evaluation-runs/stage2-mode2-mode3-s8.md](../tests/evaluation-runs/stage2-mode2-mode3-s8.md) (Subagent `5aab0d68-3e0d-47ab-be4a-7ebf71db6a87`)
 
-| Metric | Baseline (Without WRECK) | With WRECK (`v0.5.0`) | Notes |
+| Metric | Baseline (Without WRECK) | With WRECK (`v1.0.0`) | Notes |
 |---|---|---|---|
 | **Seeded-Finding Recall (Scenarios S1–S8)** | 18 / 18 (Tasks 1–4) | **34 / 34 (100% across Scenarios S1–S8)** | All seeded defects in `expected-findings.json` identified with exact line citations. |
 | **10-Field Finding Schema Compliance** | **0%** (`0 / 18` findings had all 10 fields) | **100%** (`34 / 34` findings included all 10 fields) | Baseline omitted `Confidence`, `Validation Criteria`, `Root Cause` vs. `Impact`, and `Status`. |

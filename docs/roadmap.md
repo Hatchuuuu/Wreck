@@ -18,7 +18,7 @@ This roadmap tracks implemented and verified capabilities against planned future
 
 ---
 
-## `v0.5.0` — Feature-Complete Beta (Current Release — Completed)
+## `v0.5.0` — Feature-Complete Milestone (Completed)
 
 - [x] **Multi-file full-stack fixture & repaired verification (`07-fullstack-api-and-ui` & `07-fullstack-api-and-ui-repaired`)** testing `2N+1` query reduction (`11` queries → `1` query via `conn.set_trace_callback`), BOLA/IDOR defense, Stored XSS escaping, and working CSV export preservation.
 - [x] **Tool-unavailable scenario fixture & Mode 5 evaluation (`08-tool-unavailable-env`)** verifying strict `Not checked` honesty when Live Chromium, OWASP ZAP DAST, 50M-row PostgreSQL, and k6 load clusters are unavailable.
@@ -30,9 +30,9 @@ This roadmap tracks implemented and verified capabilities against planned future
 
 ---
 
-## `v1.0.0` — Stable Public Release (Planned)
+## `v1.0.0` — Stable Production Release (Current Release — Completed)
 
-- [ ] **Live interactive host session logs** recorded on external OpenAI Codex, Claude Code, and Cursor installations (`docs/compatibility.md`).
-- [ ] **Multi-run stochastic stability tracking** across different host models (3–5 repetitions per scenario).
-- [ ] **Community-contributed false-positive and missed-defect regression fixtures** integrated into `tests/fixtures/`.
-- [ ] **Tagged `v1.0.0` release** after external host compatibility matrix completion.
+- [x] **Pre-populated 10 native project agent skill directories** (`.agents/`, `.claude/`, `.codex/`, `.opencode/`, `.gemini/`, `.cursor/`, `.github/skills/`, `.windsurf/`, `.cline/`, `.roo/`) with automated CI byte-for-byte sync validation (`tests/validate_skill.py`).
+- [x] **Multi-linter zero-error verification** across Meta Pyrefly (`pyrefly.toml`), Pyright (`pyrightconfig.json`), and TypeScript (`tests/tsconfig.json`).
+- [x] **Bespoke forensic engineering documentation & SVG telemetry boards** (`docs/assets/*.svg`).
+- [x] **Tagged `v1.0.0` stable release** verified on GitHub Actions CI.

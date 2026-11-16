@@ -13,7 +13,7 @@ Describe what WRECK did wrong (e.g., flagged a valid context-appropriate pattern
 
 - **Coding Agent:** (e.g., Codex, Claude Code, Cursor, Antigravity)
 - **Model:** 
-- **WRECK Version / Commit:** (e.g., `v0.5.0` or commit SHA)
+- **WRECK Version / Commit:** (e.g., `v1.0.0` or commit SHA)
 
 ## Minimal Reproducible Scenario
 

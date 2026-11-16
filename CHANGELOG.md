@@ -4,6 +4,16 @@ All notable changes to WRECK will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-11-16
+
+### Added
+
+- **Pre-Populated Multi-Agent Skill Mirrors & CI Byte-Sync Guard (`tests/validate_skill.py`):**
+  - Pre-populated all 10 native project agent directories (`.agents/skills/wreck/`, `.claude/skills/wreck/`, `.codex/skills/wreck/`, `.opencode/skills/wreck/`, `.gemini/skills/wreck/`, `.cursor/skills/wreck/`, `.github/skills/wreck/`, `.windsurf/skills/wreck/`, `.cline/skills/wreck/`, `.roo/skills/wreck/`) with automated CI byte-for-byte parity verification against `skills/wreck/`.
+- **Forensic Engineering Visual Identity & Telemetry Boards (`docs/assets/*.svg` & `README.md`):**
+  - Added `wreck-hero.svg` and redesigned all technical schematic boards (`card-release-overview.svg`, `card-agents.svg`, `card-benchmarks.svg`, `card-workflow.svg`, `card-before-after.svg`, `card-domains.svg`, `hero-cta-pills.svg`, `wreck-logo.svg`).
+- **Workspace Typecheck & Language Server Configurations (`pyrefly.toml`, `pyrightconfig.json`, `tests/tsconfig.json`).**
+
 ## [0.5.0] - 2026-11-16
 
 ### Added

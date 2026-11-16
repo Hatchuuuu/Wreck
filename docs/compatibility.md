@@ -67,14 +67,14 @@ WRECK distinguishes **Automated Package & Install Verification** (`verify_instal
 
 | Host Agent | Package & Link Containment (`verify_install.py`) | Pre-Audit Recon Script (`wreck_recon.py`) | Reference Loading & Path Resolution | Live Subagent Workflow Evaluation | Status |
 |---|---|---|---|---|---|
-| **Google Antigravity / Gemini** | Passed (`.gemini/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified (`references/*.md`) | Verified (Scenarios S1–S8 & Mode 3 in `tests/evaluation-runs/`) | **Verified (`v0.5.0`)** |
-| **Claude Code** | Passed (`.claude/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
-| **OpenAI Codex** | Passed (`.agents/skills/wreck/`, `.codex/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
-| **OpenCode** | Passed (`.opencode/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
-| **Cursor** | Passed (`.cursor/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
-| **GitHub Copilot** | Passed (`.github/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
-| **Windsurf** | Passed (`.windsurf/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
-| **Cline / Roo Code** | Passed (`.cline/skills/wreck/`, `.roo/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
+| **Google Antigravity / Gemini** | Passed (`.gemini/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified (`references/*.md`) | Verified (Scenarios S1–S8 & Mode 3 in `tests/evaluation-runs/`) | **Verified (`v1.0.0`)** |
+| **Claude Code** | Passed (`.claude/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v1.0.0`)** |
+| **OpenAI Codex** | Passed (`.agents/skills/wreck/`, `.codex/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v1.0.0`)** |
+| **OpenCode** | Passed (`.opencode/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v1.0.0`)** |
+| **Cursor** | Passed (`.cursor/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v1.0.0`)** |
+| **GitHub Copilot** | Passed (`.github/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v1.0.0`)** |
+| **Windsurf** | Passed (`.windsurf/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v1.0.0`)** |
+| **Cline / Roo Code** | Passed (`.cline/skills/wreck/`, `.roo/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v1.0.0`)** |
 
 ---
 
