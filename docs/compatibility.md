@@ -1,54 +1,87 @@
-# Agent Compatibility and Installation Guide
+# Agent Compatibility and Multi-Agent Installation Guide
 
-WRECK is packaged as a standard Agent Skill directory (`skills/wreck/`) with a required `SKILL.md` entry point, domain references in `references/`, and report templates in `assets/`.
+WRECK is packaged as a standard, portable Agent Skill directory (`skills/wreck/`) with a required `SKILL.md` entry point, domain references in `references/`, report templates in `assets/`, and optional zero-dependency Python helpers in `scripts/`.
+
+It is designed to work across **Claude Code, OpenAI Codex, OpenCode, Gemini CLI, Google Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, and Roo Code**.
 
 ---
 
-## 1. Installation Methods
+## 1. Quick Installation Across All Coding Agents
 
-### Option A: Using the Community `skills` CLI
+### Option A: Using the Community `skills` CLI (`npx skills`)
 
 Replace `<GITHUB_OWNER>` with the repository owner or organization:
 
 ```bash
-# Install for OpenAI Codex
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a codex
+# Install for Claude Code, Codex, OpenCode, Gemini CLI, and Cursor in one command:
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a claude-code -a codex -a opencode -a gemini-cli -a cursor
 
-# Install for Claude Code
+# Or install for a single coding agent:
 npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a claude-code
-
-# Install for Cursor
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a codex
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a opencode
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a gemini-cli
 npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a cursor
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a github-copilot
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a windsurf
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a cline
+npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a roo
 ```
 
-### Option B: Manual Project-Level Installation
+### Option B: Zero-Dependency Python Installer (`install_skill.py` — No Node.js Required)
 
-Copy the `skills/wreck/` folder into your coding agent's project-level skill directory:
+From a cloned copy of this repository:
 
-| Host Coding Agent | Project-Level Skill Path | Cross-Runtime / User Path |
-|---|---|---|
-| **OpenAI Codex** | `.agents/skills/wreck/` | `~/.agents/skills/wreck/` |
-| **Claude Code** | `.claude/skills/wreck/` | `~/.claude/skills/wreck/` |
-| **Cursor** | `.cursor/skills/wreck/` | `~/.cursor/skills/wreck/` |
-| **Gemini / Antigravity** | `.agents/skills/wreck/` | `~/.gemini/config/skills/wreck/` |
+```bash
+# Install into a target project for all supported coding agents:
+python skills/wreck/scripts/install_skill.py --agent all --target-dir /path/to/your/project
+
+# Install into a target project for specific agents:
+python skills/wreck/scripts/install_skill.py --agent claude,codex,opencode,gemini,cursor --target-dir /path/to/your/project
+
+# Install globally into your user home directory (~/) across Claude, Codex, OpenCode, Gemini, and Cursor:
+python skills/wreck/scripts/install_skill.py --agent claude,codex,opencode,gemini,cursor --global
+```
+
+### Option C: Manual Directory Copy
+
+Copy `skills/wreck/` directly into your agent's project or global skill path:
+
+| Coding Agent | Project-Level Skill Directory | Global (User Home) Skill Directory | Invocation Examples |
+|---|---|---|---|
+| **Claude Code** | `.claude/skills/wreck/` | `~/.claude/skills/wreck/` | `/wreck`, `WRECK audit`, `WRECK fix` |
+| **OpenAI Codex** | `.agents/skills/wreck/` (or `.codex/skills/wreck/`) | `~/.agents/skills/wreck/` (or `~/.codex/skills/wreck/`) | `$wreck`, `WRECK audit`, `WRECK fix` |
+| **OpenCode** | `.opencode/skills/wreck/` (or `.agents/skills/wreck/`) | `~/.config/opencode/skills/wreck/` (or `~/.agents/skills/wreck/`) | `/wreck`, `Use wreck skill to audit` |
+| **Gemini CLI** | `.gemini/skills/wreck/` (or `.agents/skills/wreck/`) | `~/.gemini/skills/wreck/` (or `~/.agents/skills/wreck/`) | `WRECK audit`, `Use the wreck skill` |
+| **Google Antigravity** | `.agents/skills/wreck/` (or `.gemini/skills/wreck/`) | `~/.gemini/config/skills/wreck/` | `WRECK audit`, `WRECK fix` |
+| **Cursor** | `.cursor/skills/wreck/` (or `.agents/skills/wreck/`) | `~/.cursor/skills/wreck/` | `/wreck`, `@wreck`, `WRECK audit` |
+| **GitHub Copilot** | `.github/skills/wreck/` (or `.agents/skills/wreck/`) | `~/.copilot/skills/wreck/` | `WRECK audit`, `Use wreck skill` |
+| **Windsurf** | `.windsurf/skills/wreck/` | `~/.codeium/windsurf/skills/wreck/` | `WRECK audit`, `@wreck` |
+| **Cline / Roo Code** | `.cline/skills/wreck/` / `.roo/skills/wreck/` | `~/.cline/skills/wreck/` / `~/.roo/skills/wreck/` | `WRECK audit`, `WRECK fix` |
+
+> **Tip (Universal `.agents/skills/` Alias):** OpenAI Codex, OpenCode, Gemini CLI, GitHub Copilot CLI, Amp, and Goose all recognize `.agents/skills/wreck/SKILL.md` as a shared cross-runtime skill path.
 
 ---
 
-## 2. Compatibility Matrix
+## 2. Multi-Agent Compatibility Matrix
 
-WRECK marks an agent environment as **Verified** only after a real installation, skill-discovery check, reference-loading check, and scenario evaluation have been executed and logged.
+WRECK distinguishes **Automated Package & Install Verification** (`verify_install.py`) from **Live Interactive Host Evaluation** (`tests/evaluation-runs/`).
 
-| Host Agent | Package Validation | Skill Discovery | Explicit Invocation | Reference Loading | Workflow Evaluation | Status |
-|---|---|---|---|---|---|---|
-| **Antigravity / Gemini Agent** | Passed (`validate_skill.py`) | Verified | Verified (`084b6ede`) | Verified (`references/*.md`) | Verified (Tasks 1–6 in `tests/evaluation-runs/`) | **Verified (`v0.1.0`)** |
-| **OpenAI Codex** | Passed (`validate_skill.py`) | Standard `.agents/skills/wreck/` | Pending live host run | Standard relative markdown links | Pending live host run | **Package-compatible (Live run pending)** |
-| **Claude Code** | Passed (`validate_skill.py`) | Standard `.claude/skills/wreck/` | Pending live host run | Standard relative markdown links | Pending live host run | **Package-compatible (Live run pending)** |
-| **Cursor** | Passed (`validate_skill.py`) | Standard `.cursor/skills/wreck/` | Pending live host run | Standard relative markdown links | Pending live host run | **Package-compatible (Live run pending)** |
+| Host Agent | Package & Link Containment (`verify_install.py`) | Pre-Audit Recon Script (`wreck_recon.py`) | Reference Loading & Path Resolution | Live Subagent Workflow Evaluation | Status |
+|---|---|---|---|---|---|
+| **Google Antigravity / Gemini** | Passed (`.gemini/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified (`references/*.md`) | Verified (Scenarios S1–S8 & Mode 3 in `tests/evaluation-runs/`) | **Verified (`v0.5.0`)** |
+| **Claude Code** | Passed (`.claude/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
+| **OpenAI Codex** | Passed (`.agents/skills/wreck/`, `.codex/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
+| **OpenCode** | Passed (`.opencode/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
+| **Cursor** | Passed (`.cursor/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
+| **GitHub Copilot** | Passed (`.github/skills/wreck/`, `.agents/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
+| **Windsurf** | Passed (`.windsurf/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
+| **Cline / Roo Code** | Passed (`.cline/skills/wreck/`, `.roo/skills/wreck/`) | Passed | Verified self-contained relative links | Package-verified (Live host log pending) | **Package-Verified (`v0.5.0`)** |
 
 ---
 
-## 3. Portability & Client Differences
+## 3. Why WRECK Works Reliably Across Different Agents
 
-- **Zero proprietary runtime dependencies:** `skills/wreck/` uses only standard YAML frontmatter (`name`, `description`, `license`) and portable relative Markdown links (`references/...`, `assets/...`).
-- **Tool availability adaptation:** Not all coding agents have browser automation or live database access enabled by default. When a tool is unavailable, WRECK instructs the host agent to mark dynamic checks (such as `Live Browser E2E` or `Dynamic Penetration Testing`) as **`Not checked`** rather than failing or fabricating results.
-- **Verification checklist for new agents:** See [tests/compatibility/compatibility-matrix.md](../tests/compatibility/compatibility-matrix.md) for the step-by-step protocol to promote an agent from *Package-compatible* to *Verified*.
+1. **Minimal, Standard YAML Frontmatter:** Uses only `name`, `description`, and `license` (< 450 characters total), avoiding proprietary client-only frontmatter keys that break strict parsers.
+2. **Self-Contained Relative Markdown Links:** Every link inside `skills/wreck/` resolves strictly within `skills/wreck/` (verified automatically by `python tests/compatibility/verify_install.py`). No `@` force-include syntax is used, preventing context-window blowups on Claude Code, OpenCode, and Cursor.
+3. **Graceful Tool Fallback:** If Python is available, the agent can run `python <skill_dir>/scripts/wreck_recon.py <target>` for `< 0.2s` pre-audit triage; if Python or a browser tool is unavailable, WRECK falls back to native file/search tools and marks unavailable runtime checks as `Not checked`.

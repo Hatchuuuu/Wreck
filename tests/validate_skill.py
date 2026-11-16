@@ -45,6 +45,11 @@ REQUIRED_EXAMPLES = [
     "example-audit-report.md",
 ]
 
+REQUIRED_SCRIPTS = [
+    "wreck_recon.py",
+    "install_skill.py",
+]
+
 REQUIRED_ROOT_FILES = [
     "README.md",
     "LICENSE",
@@ -177,6 +182,11 @@ def main() -> int:
         p = SKILL_DIR / "assets" / "examples" / ex_name
         if not p.is_file() or p.stat().st_size == 0:
             errors.append(f"Missing or empty example file: skills/wreck/assets/examples/{ex_name}")
+
+    for script_name in REQUIRED_SCRIPTS:
+        p = SKILL_DIR / "scripts" / script_name
+        if not p.is_file() or p.stat().st_size == 0:
+            errors.append(f"Missing or empty script file: skills/wreck/scripts/{script_name}")
 
     for doc_name in REQUIRED_DOCS:
         p = REPO_ROOT / "docs" / doc_name

@@ -13,7 +13,7 @@ license: Apache-2.0
 
 ## 1. Identity and Mission
 
-**WRECK** is an evidence-driven engineering quality skill that equips the host coding agent with five core capabilities:
+**WRECK** is an evidence-driven engineering quality skill that equips any compatible coding agent (Claude Code, OpenAI Codex, OpenCode, Gemini CLI / Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, Roo Code) with five core capabilities:
 
 1. **DETECT** — Inspect a codebase and identify real defects or quality risks across UI/visual design, UX/functionality, security, architecture, code quality, testing, accessibility, and performance.
 2. **CHALLENGE** — Question weak implementation choices, context-harmful AI-generated patterns, premature overengineering, and unsupported claims—even when suggested by authority or user prompts.
@@ -29,7 +29,7 @@ license: Apache-2.0
 
 Activate WRECK when:
 
-- Auditing an existing repository, pull request, or module for software quality, security, UX, architecture, accessibility, performance, or test completeness.
+- The user invokes `/wreck`, `WRECK audit`, `WRECK fix`, `WRECK ui`, `WRECK sec`, `WRECK build`, `WRECK gate`, or asks to audit, review, or fix software quality.
 - Challenging or removing "AI slop" (generic neon/glassmorphic SaaS templates applied to mismatched domains, fabricated KPI metrics or logos, inconsistent spacing/typography, dead buttons, or no-op handlers).
 - Repairing broken end-to-end workflows, security flaws, or coupled code while preserving existing working features.
 - Bootstrapping a new feature or project with deliberate design, architecture, security, and testing guardrails ("Build without slop").
@@ -49,17 +49,17 @@ When NOT to use:
 
 ---
 
-## 4. Operating Modes
+## 4. Operating Modes & Shorthand Commands
 
-Infer the operating mode from the user's request without forcing an unnecessary questionnaire:
+Infer the operating mode from natural language or shorthand triggers without forcing a questionnaire:
 
-| Mode | Trigger | File Modification Policy | Primary Output |
+| Mode | Shorthand / Natural Triggers | File Modification Policy | Primary Output |
 |---|---|---|---|
-| **1. Existing-project audit** | "Audit", "Review", "Find issues", "WRECK this repo (read-only)" | **Read-only.** Do not modify repository files. | Prioritized findings report (`assets/templates/audit-report.md`). |
-| **2. Audit and repair** | "Audit and fix", "WRECK and repair", "Fix the broken workflows" | Modify only files required for approved/scoped repairs after inspecting `git status`/`git diff`. | Prioritized findings + implemented repairs + verification report. |
-| **3. Build without slop** | "Build X using WRECK", "Start a new feature/app without slop" | Create/edit feature files in vertical slices with tests. | Context-fitted implementation + verification report. |
-| **4. Targeted review** | Focused request (e.g., "UI/UX review", "Security audit", "Architecture check") | Read-only unless repair is explicitly requested. | Domain-focused findings or `assets/templates/design-review.md`. |
-| **5. Final quality gate** | "Release readiness", "Final WRECK gate", "Can we ship this?" | Read-only verification run. | Release readiness report (`assets/templates/release-readiness.md`). |
+| **1. Existing-project audit** | `WRECK audit`, `/wreck audit`, "Audit", "Review", "Find issues" | **Read-only.** Do not modify repository files. | Prioritized findings report ([assets/templates/audit-report.md](assets/templates/audit-report.md)). |
+| **2. Audit and repair** | `WRECK fix`, `/wreck fix`, "Audit and fix", "WRECK and repair" | Modify only files required for approved/scoped repairs after inspecting `git status`/`git diff`. | Prioritized findings + implemented repairs + verification report. |
+| **3. Build without slop** | `WRECK build`, `/wreck build`, "Build X using WRECK" | Create/edit feature files in vertical slices with tests. | Context-fitted implementation + verification report. |
+| **4. Targeted review** | `WRECK ui`, `WRECK sec`, `WRECK arch`, or domain-scoped request | Read-only unless repair is explicitly requested. | Domain-focused findings or [assets/templates/design-review.md](assets/templates/design-review.md). |
+| **5. Final quality gate** | `WRECK gate`, `/wreck gate`, "Release readiness", "Can we ship this?" | Read-only verification run. | Release readiness report ([assets/templates/release-readiness.md](assets/templates/release-readiness.md)). |
 
 ---
 
@@ -100,7 +100,7 @@ Infer the operating mode from the user's request without forcing an unnecessary 
 Follow this sequence in order (details in [references/operating-workflow.md](references/operating-workflow.md)):
 
 1. **Scope & Mode:** Restate the requested scope, constraints, and selected operating mode.
-2. **Reconnaissance & Git State:** Inspect project structure, manifests, and `git status` / `git diff` before touching any file.
+2. **Reconnaissance & Git State:** Inspect project structure, manifests, and `git status` / `git diff` before touching any file. If Python is available in the host terminal, you may run `python <skill_dir>/scripts/wreck_recon.py <target_path>` ([scripts/wreck_recon.py](scripts/wreck_recon.py)) to generate an instant stack fingerprint, dirty-file list, and redacted pre-audit lead table; otherwise use standard host search/file tools.
 3. **Baseline Checks:** Run relevant existing tests, linters, or type checks to establish a baseline and record pre-existing failures. Inspect test bodies to verify they are not vacuous mocks.
 4. **Load Domain References:** Load the applicable reference guides from Section 10.
 5. **Audit & Challenge:** Inspect the code and workflows across applicable domains. Record findings using the 10-field schema in Section 7, ordered by priority:
@@ -170,7 +170,7 @@ Load only the reference files relevant to the current task:
 
 ## 11. Required Final Report
 
-Conclude every WRECK run with a structured report (see [references/reporting.md](references/reporting.md) and [assets/templates/audit-report.md](assets/templates/audit-report.md)) containing:
+Conclude every WRECK run with a structured report (see [references/reporting.md](references/reporting.md), [assets/templates/audit-report.md](assets/templates/audit-report.md), and [assets/examples/example-audit-report.md](assets/examples/example-audit-report.md)) containing:
 
 1. **Scope, Operating Mode & Verification Summary Table** using only explicit states (`Passed`, `Failed`, `Needs review`, `Not checked`, `Not applicable`)—never an arbitrary percentage score.
 2. **Prioritized Findings** using the 10-field `WRECK-<DOM>-<NNN>` format.

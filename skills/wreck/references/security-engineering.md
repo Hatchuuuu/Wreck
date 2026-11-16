@@ -54,3 +54,20 @@ When repairing a security finding:
 
 1. Fix the root cause using standard platform primitives (parameterized queries, `execFile`, `path.resolve` containment check, ownership `WHERE` clause).
 2. Write both a **positive test** (authorized/valid input succeeds) and a **negative security regression test** (unauthorized user receives `403`, traversal payload `../../etc/passwd` is rejected, SQL metacharacters are treated as literals).
+
+
+---
+
+## 4. Stack-Specific AI Security Traps
+
+Check these stack-specific vulnerability patterns commonly introduced by AI code generators:
+
+- **Next.js / React Server Components & Server Actions:**
+  - Passing full database model objects (including `passwordHash`, `stripeCustomerId`, internal notes, or API tokens) from a Server Component into a Client Component prop (exposing sensitive fields in the serialized RSC payload).
+  - `"use server"` actions accepting `userId` or `orgId` as a function argument from the client instead of reading the authenticated session on the server.
+- **Node.js / Express / Prisma / TypeORM:**
+  - **Mass Assignment / Privilege Escalation:** Passing `req.body` directly into `prisma.user.update({ data: req.body })` or `Object.assign(user, req.body)`, allowing callers to set `role: "ADMIN"`, `isVerified: true`, or `balance: 999999`.
+  - **Unsafe Raw Queries:** Using `prisma.$queryRawUnsafe(...)` or `sequelize.query(...)` with template literals instead of tagged template parameterization.
+- **Python / FastAPI / Flask / Django:**
+  - **Missing Route-Level Dependency Auth:** Defining an auth helper `get_current_user` but forgetting `Depends(get_current_user)` on state-changing routes, or checking authentication without checking tenant/object ownership.
+  - **Unsafe Deserialization & SSTI:** Using `render_template_string(user_input)` (Jinja2 Server-Side Template Injection), `yaml.load()`, or `pickle.loads()`.

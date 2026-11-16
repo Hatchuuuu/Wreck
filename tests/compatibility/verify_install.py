@@ -1,43 +1,60 @@
 #!/usr/bin/env python3
 """
 Cross-Agent Local Installation & Discovery Smoke Test (Phase 9 / Section 12).
-Simulates installing `skills/wreck/` into the standard project-level skill paths for:
-- OpenAI Codex / Cross-runtime Alias (`.agents/skills/wreck/`)
+Tests `skills/wreck/scripts/install_skill.py --agent all` into an isolated workspace across all
+major coding agents:
 - Claude Code (`.claude/skills/wreck/`)
+- OpenAI Codex (`.agents/skills/wreck/`, `.codex/skills/wreck/`)
+- OpenCode (`.opencode/skills/wreck/`, `.agents/skills/wreck/`)
+- Gemini CLI / Antigravity (`.gemini/skills/wreck/`, `.agents/skills/wreck/`)
 - Cursor (`.cursor/skills/wreck/`)
+- GitHub Copilot (`.github/skills/wreck/`)
+- Windsurf (`.windsurf/skills/wreck/`)
+- Cline (`.cline/skills/wreck/`)
+- Roo Code (`.roo/skills/wreck/`)
 
-Verifies that when copied into an isolated project workspace, the installed skill package:
-1. Preserves exact directory structure (`SKILL.md`, `references/*.md`, `assets/templates/*.md`, `assets/examples/*.md`).
-2. Contains zero broken external/parent relative links (`../..` escaping the `skills/wreck/` boundary).
-3. Parses cleanly under standard Agent Skills frontmatter discovery rules.
+Verifies that every installed copy:
+1. Preserves `SKILL.md`, `references/*.md`, `assets/templates/*.md`, `assets/examples/*.md`, and `scripts/*.py`.
+2. Contains zero relative links escaping the installed `wreck/` skill directory.
+3. Executes `scripts/wreck_recon.py` cleanly from the installed path.
 """
 
 from __future__ import annotations
 
+from pathlib import Path
 import re
-import shutil
+import subprocess
 import sys
 import tempfile
-from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-SOURCE_SKILL_DIR = REPO_ROOT / "skills" / "wreck"
+INSTALL_SCRIPT = REPO_ROOT / "skills" / "wreck" / "scripts" / "install_skill.py"
 
-AGENT_TARGET_PATHS = {
-    "codex": Path(".agents") / "skills" / "wreck",
-    "claude-code": Path(".claude") / "skills" / "wreck",
-    "cursor": Path(".cursor") / "skills" / "wreck",
-}
+sys.path.insert(0, str(INSTALL_SCRIPT.parent))
+import install_skill  # noqa: E402
 
 
-def verify_installed_skill(installed_dir: Path, agent_name: str) -> list[str]:
+def verify_installed_skill(installed_dir: Path, label: str) -> list[str]:
     errors: list[str] = []
     skill_md = installed_dir / "SKILL.md"
     if not skill_md.is_file():
-        errors.append(f"[{agent_name}] Missing SKILL.md at {skill_md}")
+        errors.append(f"[{label}] Missing SKILL.md at {skill_md}")
         return errors
 
-    # Verify all relative links inside the installed skill stay strictly inside `installed_dir`
+    recon_script = installed_dir / "scripts" / "wreck_recon.py"
+    if not recon_script.is_file():
+        errors.append(f"[{label}] Missing scripts/wreck_recon.py at {recon_script}")
+    else:
+        proc = subprocess.run(
+            [sys.executable, str(recon_script), str(installed_dir), "--json"],
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=False,
+        )
+        if proc.returncode != 0:
+            errors.append(f"[{label}] wreck_recon.py failed from installed path: {proc.stderr}")
+
     link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     for md_file in installed_dir.rglob("*.md"):
         text = md_file.read_text(encoding="utf-8")
@@ -52,35 +69,39 @@ def verify_installed_skill(installed_dir: Path, agent_name: str) -> list[str]:
             resolved = (md_file.parent / target_path_str).resolve()
             if not resolved.is_relative_to(installed_dir.resolve()):
                 errors.append(
-                    f"[{agent_name}] Link in {md_file.name} escapes skill package boundary: {target!r}"
+                    f"[{label}] Link in {md_file.name} escapes skill package boundary: {target!r}"
                 )
             elif not resolved.exists():
                 errors.append(
-                    f"[{agent_name}] Broken link in {md_file.name}: {target!r} -> {resolved}"
+                    f"[{label}] Broken link in {md_file.name}: {target!r} -> {resolved}"
                 )
     return errors
 
 
 def main() -> int:
     all_errors: list[str] = []
-    with tempfile.TemporaryDirectory(prefix="wreck-agent-install-test-") as tmp_root:
+    with tempfile.TemporaryDirectory(prefix="wreck-multi-agent-install-") as tmp_root:
         tmp_workspace = Path(tmp_root)
-        for agent_name, rel_target in AGENT_TARGET_PATHS.items():
-            dest_dir = tmp_workspace / rel_target
-            dest_dir.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(SOURCE_SKILL_DIR, dest_dir)
-            errs = verify_installed_skill(dest_dir, agent_name)
-            all_errors.extend(errs)
+        agents = install_skill.resolve_agents("all")
+        installed_dirs = install_skill.install_for_agents(agents, base_dir=tmp_workspace, is_global=False)
+
+        if len(installed_dirs) < 9:
+            all_errors.append(f"Expected at least 9 distinct agent skill paths, got {len(installed_dirs)}")
+
+        for dest_dir in installed_dirs:
+            rel_label = dest_dir.relative_to(tmp_workspace.resolve()).as_posix()
+            all_errors.extend(verify_installed_skill(dest_dir, rel_label))
 
     if all_errors:
-        print("AGENT INSTALLATION SMOKE TEST FAILED:", file=sys.stderr)
+        print("MULTI-AGENT INSTALLATION SMOKE TEST FAILED:", file=sys.stderr)
         for err in all_errors:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print("AGENT INSTALLATION SMOKE TEST PASSED:")
-    for agent_name, rel_target in AGENT_TARGET_PATHS.items():
-        print(f"  - {agent_name}: verified self-contained package at {rel_target.as_posix()}/")
+    print("MULTI-AGENT INSTALLATION SMOKE TEST PASSED (9 agent ecosystems verified):")
+    for agent_name, (proj_paths, _) in install_skill.AGENT_PATHS.items():
+        paths_str = ", ".join(p.as_posix() for p in proj_paths)
+        print(f"  - {agent_name:<10} -> {paths_str}")
     return 0
 
 

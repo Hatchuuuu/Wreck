@@ -58,3 +58,18 @@ Every data-driven view or component must handle:
 - **State consistency across views:** If an item is edited or cancelled in a detail modal or table row, do summary counters and parent lists reflect the change?
 - **Destructive action safeguards:** Do destructive actions (Delete, Cancel Order, Revoke Access) require confirmation or provide an undo path?
 - **Keyboard & focus management in modals/menus:** When a dialog opens, does focus move inside it, trap appropriately, and return to the trigger on `Escape` / close?
+
+
+---
+
+## 4. Framework-Specific UI/UX & State Slop Patterns
+
+When auditing modern frontend stacks, check for these high-frequency AI-generated defects:
+
+- **React / Next.js:**
+  - **SSR Hydration Mismatches:** Rendering `new Date().toLocaleTimeString()`, `Math.random()`, or `window.innerWidth` directly during initial render without a client mount guard.
+  - **Unprotected Server Actions (`"use server"`):** Treating Next.js Server Actions as private helpers instead of public HTTP POST endpoints (omitting authentication, CSRF/origin checks, Zod/schema validation, and object-ownership checks).
+  - **Accidental Form Submits:** `<button onClick={...}>` inside a `<form>` missing `type="button"`, causing clicks on secondary actions (e.g., "Clear", "Cancel", "Add Tag") to submit the form.
+  - **Race Conditions in `useEffect` Fetches:** Firing async `fetch()` calls when filter/search state changes without an `AbortController` or stale-response flag, causing older slow responses to overwrite newer fast responses.
+- **Vue / Svelte / Web Components:**
+  - Mutating props directly instead of emitting events, or using array loop indices (`key={index}`) as keys on dynamic reorderable/deletable lists (corrupting component state on row deletion).

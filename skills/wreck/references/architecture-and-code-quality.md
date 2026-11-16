@@ -35,3 +35,17 @@ Guidance for evaluating module boundaries, coupling, data integrity, error handl
 - **Silent error swallowing:** Flag bare `except: pass`, `except Exception: pass`, or empty `catch (err) {}` blocks that hide malformed input, network failures, or corrupted state.
 - **Unbounded external calls:** Flag HTTP/database/socket calls missing explicit timeouts or error recovery.
 - **Hardcoded environment assumptions:** Flag hardcoded filesystem paths (`/var/uploads`, `C:\Users\...`), localhost ports, or environment-specific URLs embedded in business logic.
+
+
+---
+
+## 3. Concurrency, Idempotency & Language-Specific Pitfalls
+
+- **Check-Then-Act Race Conditions (TOCTOU):**
+  - Flag code that reads a balance or stock count (`SELECT stock FROM products WHERE sku = ?`), checks `if stock >= qty:` in application memory, and later runs `UPDATE products SET stock = ?` without an atomic conditional predicate (`UPDATE products SET stock = stock - ? WHERE sku = ? AND stock >= ?`) or row-level lock (`SELECT ... FOR UPDATE`).
+- **Missing Idempotency on Financial / Order Mutations:**
+  - Check whether retrying a checkout, webhook, or payment request creates duplicate charges or duplicate records.
+- **Python Mutable Default Arguments:**
+  - Flag `def add_item(item: str, bucket: list[str] = []):` or shared class-level mutable dicts/lists that leak state across requests or users.
+- **JavaScript / TypeScript Floating-Point & Async Pitfalls:**
+  - Flag unhandled `Array.prototype.forEach(async (...) => ...)` (which does not await promises and swallows rejections; require `for...of` with `await` or `Promise.all`).
