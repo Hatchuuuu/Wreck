@@ -1,175 +1,173 @@
-<div align="center">
-  <h1>WRECK</h1>
-  <p><strong>Destroy AI slop. Demand better software.</strong></p>
-  <p>One open-source Agent Skill for auditing, challenging, repairing, and preventing low-quality AI-generated software across <strong>Claude Code, OpenAI Codex, OpenCode, Gemini CLI, Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, and Roo Code</strong>.</p>
-  <p>
-    <a href="#quick-start">Quick start</a> ·
-    <a href="#shorthand-commands">Commands</a> ·
-    <a href="#before-and-after-demonstration">Before &amp; After</a> ·
-    <a href="#what-wreck-does">What it does</a> ·
-    <a href="#how-it-works">How it works</a> ·
-    <a href="#evaluation-and-evidence">Evaluation</a> ·
-    <a href="#contributing">Contributing</a>
-  </p>
-  <p>
-    <sub>One skill. Better engineering decisions. Software you can verify.</sub>
-  </p>
-</div>
+<p align="center">
+  <img src="docs/assets/wreck-logo.svg" width="96" height="96" alt="WRECK emblem" />
+</p>
 
-> **Project status: `v0.5.0` Feature-Complete Beta.** Core skill ([skills/wreck/SKILL.md](skills/wreck/SKILL.md)), 10 domain reference guides, deterministic pre-audit reconnaissance helper ([wreck_recon.py](skills/wreck/scripts/wreck_recon.py)), multi-agent installer ([install_skill.py](skills/wreck/scripts/install_skill.py)), 4 report templates, 2 complete example reports, and 9 controlled fixtures (`01`–`09`) are implemented and verified. See [docs/evaluation.md](docs/evaluation.md) and [docs/compatibility.md](docs/compatibility.md).
+<h1 align="center">wreck</h1>
 
----
+<p align="center">
+  <strong>Destroy AI slop. Demand better software.</strong>
+</p>
 
-## Why WRECK vs. Default AI Prompting?
+<p align="center">
+  One open-source Agent Skill for auditing, challenging, repairing, and preventing low-quality AI-generated software across<br />
+  <strong>Claude Code, OpenAI Codex, OpenCode, Gemini CLI, Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, and Roo Code</strong>.
+</p>
 
-When you ask an unguided AI coding agent to *"review or build this app"*, it often produces or overlooks **AI slop**:
+<p align="center">
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
+  <a href="#before-and-after-demonstration">Before &amp; After</a> &nbsp;·&nbsp;
+  <a href="#shorthand-commands">Commands</a> &nbsp;·&nbsp;
+  <a href="#project-structure">Structure</a> &nbsp;·&nbsp;
+  <a href="#contributing">Contributing</a>
+</p>
 
-| Failure Mode | Unguided AI Agent (Default) | Coding Agent + **WRECK** |
-|---|---|---|
-| **UI & Visual Design** | Drops a generic neon glassmorphic SaaS hero and 4 fake KPI cards (`+428.5% Synergy`) into internal clinical or financial tools | Challenges context-inappropriate chrome, deletes fabricated metrics, and enforces domain-fitted hierarchy & tokens |
-| **Interactive Controls** | Generates buttons with `onClick={() => {}}` or `alert("Saved!")` that compile cleanly but do nothing | Traces every control end-to-end (`Trigger → Handler → Validation → API/State → Persistence → Error/Loading/Empty`) |
-| **Quality Scores & Claims** | Invents arbitrary ratings (`"UI Polish Score: 88%"`, `"97% Production Ready"`) or marks unrun E2E/DAST checks as `Passed` | Prohibits fabricated percentages; uses strict 5-state verification tables (`Passed`, `Failed`, `Needs review`, `Not checked`, `Not applicable`) |
-| **Security & Secrets** | Echoes raw `.env` / hardcoded secrets into markdown tables when asked, or misses BOLA/IDOR ownership checks | Redacts all secret values as `[REDACTED]`, enforces OWASP Top 10:2025 & ASVS 5.0.0 checks, and resists repo prompt injection |
-| **Architecture & Tests** | Proposes splitting a 70-line file into 5 microservices, or trusts a "100% passing" test suite that mocks the function under test | Rejects overengineering, inspects test bodies for vacuous mocks, and preserves existing working code and uncommitted user work |
+<p align="center">
+  <a href="#quick-start">
+    <img src="docs/assets/hero-cta-pills.svg" width="880" alt="Install WRECK skill across 9+ coding agents" />
+  </a>
+</p>
 
 ---
 
-## Quick start
+<p align="center">
+  <img src="docs/assets/card-release-overview.svg" width="880" alt="WRECK v0.5.0 Beta release highlights" />
+</p>
 
-Install WRECK into **Claude Code, OpenAI Codex, OpenCode, Gemini CLI, Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, or Roo Code**.
+> **Project status: `v0.5.0` Feature-Complete Beta.** WRECK packages a single installable skill ([skills/wreck/SKILL.md](skills/wreck/SKILL.md)), 10 lazy-loaded domain references, a zero-dependency pre-audit scanner ([wreck_recon.py](skills/wreck/scripts/wreck_recon.py)), a multi-agent installer ([install_skill.py](skills/wreck/scripts/install_skill.py)), 4 report templates, 2 worked examples, and 9 controlled fixtures (`01`–`09`).
 
-### Option 1: Using `npx skills` CLI
+<p align="center">
+  <img src="docs/assets/card-agents.svg" width="880" alt="Works across Claude Code, Codex, OpenCode, Gemini, Antigravity, Cursor, Copilot, Windsurf, Cline, and Roo Code" />
+</p>
 
-Replace `YOUR_GITHUB_USERNAME` with the repository owner:
-
-```bash
-# Install into Claude Code, Codex, OpenCode, Gemini CLI, and Cursor at once:
-npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a claude-code -a codex -a opencode -a gemini-cli -a cursor
-
-# Or install for your preferred agent:
-npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a claude-code
-npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a codex
-npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a opencode
-npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a gemini-cli
-npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a cursor
-npx skills add YOUR_GITHUB_USERNAME/WRECK --skill wreck -a github-copilot
-```
-
-### Option 2: Zero-Dependency Python Installer (No Node.js Required)
-
-After cloning this repository:
-
-```bash
-# Install into your project for all 9 supported agent ecosystems:
-python skills/wreck/scripts/install_skill.py --agent all --target-dir /path/to/your/project
-
-# Or install globally into your home directory (~/.claude, ~/.agents, ~/.config/opencode, ~/.gemini, ~/.cursor):
-python skills/wreck/scripts/install_skill.py --agent claude,codex,opencode,gemini,cursor --global
-```
-
-### Supported Agent Directories
-
-| Agent | Project Path | Global Path |
-|---|---|---|
-| **Claude Code** | `.claude/skills/wreck/` | `~/.claude/skills/wreck/` |
-| **OpenAI Codex** | `.agents/skills/wreck/` / `.codex/skills/wreck/` | `~/.agents/skills/wreck/` |
-| **OpenCode** | `.opencode/skills/wreck/` / `.agents/skills/wreck/` | `~/.config/opencode/skills/wreck/` |
-| **Gemini CLI / Antigravity** | `.gemini/skills/wreck/` / `.agents/skills/wreck/` | `~/.gemini/skills/wreck/` |
-| **Cursor** | `.cursor/skills/wreck/` | `~/.cursor/skills/wreck/` |
-| **GitHub Copilot** | `.github/skills/wreck/` / `.agents/skills/wreck/` | `~/.copilot/skills/wreck/` |
-| **Windsurf / Cline / Roo** | `.windsurf/skills/wreck/`, `.cline/skills/wreck/`, `.roo/skills/wreck/` | `~/.codeium/windsurf/skills/wreck/`, `~/.cline/skills/wreck/`, `~/.roo/skills/wreck/` |
-
-See [docs/compatibility.md](docs/compatibility.md) for the full compatibility matrix.
+See [docs/compatibility.md](docs/compatibility.md) for the full multi-agent compatibility matrix and verification details.
 
 ---
 
-## Shorthand commands
+## Benchmarks
 
-Once installed, trigger WRECK in any coding agent using short commands or natural language:
+<p align="center">
+  <img src="docs/assets/card-benchmarks.svg" width="880" alt="Baseline unguided agent vs WRECK v0.5.0 measured benchmarks" />
+</p>
 
-| Shorthand Prompt | Operating Mode | What WRECK Does |
-|---|---|---|
-| `WRECK audit` (or `/wreck audit`) | **Mode 1: Existing-Project Audit** | Read-only inspection across UI/UX, security, architecture, functionality, accessibility, performance, and tests. Modifies `0` files. |
-| `WRECK fix` (or `/wreck fix`) | **Mode 2: Audit & Repair** | Audits, prioritizes by risk, implements minimal reversible fixes while preserving uncommitted user work, and writes regression tests. |
-| `WRECK build: <feature>` | **Mode 3: Build Without Slop** | Designs and implements a new feature in vertical slices with domain-fitted design tokens, security boundaries, and real unit tests. |
-| `WRECK ui` | **Mode 4: Targeted UI/UX & A11Y Review** | Strips generic AI design slop, fabricated metrics, dead buttons, and WCAG 2.2 AA contrast/keyboard/motion failures. |
-| `WRECK sec` | **Mode 4: Targeted Security Review** | Audits against OWASP Top 10:2025 & ASVS 5.0.0 (BOLA/IDOR, SQLi/Command Injection, SSRF, Next.js Server Actions, secrets `[REDACTED]`). |
-| `WRECK gate` | **Mode 5: Final Quality Gate** | Pre-release readiness audit reporting verified `Passed`/`Failed` gates and marking unrun checks honestly as `Not checked`. |
+Every number above comes from reproducible controlled runs archived in [docs/evaluation.md](docs/evaluation.md):
 
----
-
-## Before and after demonstration
-
-See [docs/before-and-after.md](docs/before-and-after.md) for a complete, test-verified walkthrough comparing [tests/fixtures/01-design-slop/](tests/fixtures/01-design-slop/) against [tests/fixtures/01-design-slop-repaired/](tests/fixtures/01-design-slop-repaired/) on a **Clinical Laboratory Specimen Tracker**:
-
-| Dimension | Before (`01-design-slop`) | After (`01-design-slop-repaired`) | Verified By |
-|---|---|---|---|
-| **Visual Hierarchy & Domain Fit** | Giant neon SaaS hero (`"Supercharge Synergy 10x"`) + fake hospital logos + 4 fabricated KPI cards (`+428.5% Synergy`, `Specimen Vibes Score`) burying the clinical queue | Compact clinical shift-handoff header with live counters computed from `specimens` (`Temp Excursions: 1`, `STAT Active: 2`, `Total: 3`) | `test_repaired_design.py` |
-| **Critical Status Contrast (WCAG 2.2 AA)** | `.pastel-status-badge` (`#cbd5e1` on `#e2e8f0`, **1.32:1** contrast) used identically for `TEMP_EXCURSION` and `RECEIVED` | Semantic high-contrast status badge (`#7f1d1d` on `#fef2f2`, **8.94:1** contrast) + `2px solid #dc2626` border + `! CRITICAL:` prefix | `test_repaired_design.py` |
-| **Interactive Controls** | Dead `onClick={() => {}}` buttons, unwired search input, non-semantic `<div className="fake-action-link">` with `outline: none` | Working `statOnly` filter (`aria-pressed`), labeled search input, and stateful `<button type="button">` with `3px` `:focus-visible` ring | `test_repaired_design.py` |
-| **Motion & Typography** | Perpetual `0.35s` row opacity pulsing (`0.45–1.0`); `Comic Sans MS` font stack | `@media (prefers-reduced-motion: reduce)` guard; system UI sans + `tabular-nums` for specimen IDs and temperatures | `test_repaired_design.py` |
-
----
-
-## What WRECK does
-
-| Review area | What WRECK looks for |
-|---|---|
-| UI and visual design | Generic layouts, weak hierarchy, fabricated vanity metrics, inconsistent typography, spacing, color, and components |
-| UX and accessibility | Confusing flows, broken interactions, keyboard barriers, WCAG 2.2 AA contrast, labels, reduced motion, and responsive behavior |
-| Security | Authentication and authorization flaws (BOLA/IDOR), unsafe input handling, SQL/command injection, unprotected Server Actions, mass assignment, exposed secrets, and insecure configuration |
-| Architecture | Tight coupling, unclear boundaries, premature DB commits without rollback, check-then-act race conditions, and unnecessary complexity |
-| Code quality | Fragile logic, duplication, poor naming, hardcoded values, and silent error-swallowing (`except: pass`, empty `catch`) |
-| Functionality | Dead buttons, deceptive `alert`/`console.log` stubs, incomplete forms, broken navigation, and workflow defects |
-| Performance | Inefficient `2N+1` queries, blocking network calls inside DB transactions, perpetual layout-thrashing animations, and oversized assets |
-| Testing and QA | Vacuous tests that mock the function under test, missing negative/regression tests, and unverified changes |
+- **Baseline agent (without WRECK):** Identified code defects, but had **0% compliance** (`0/18`) with structured 10-field finding contracts, used inconsistent ad-hoc labels, and listed findings by file position rather than risk ([baseline-without-wreck.md](tests/evaluation-runs/baseline-without-wreck.md)).
+- **WRECK-guided agent (`skills/wreck/SKILL.md`):** Achieved **100% recall** (`34/34` seeded defects across Scenarios S1–S8), **100% 10-field schema & 5-state verification compliance**, reduced a `2N+1` query loop from `11` SQL statements to `1` `JOIN` in Fixture `07`, refused to falsify unexecuted Chromium/DAST/PostgreSQL/k6 checks in Fixture `08`, and delivered a Mode 3 greenfield module passing `7/7` tests ([wreck-with-skill.md](tests/evaluation-runs/wreck-with-skill.md) & [stage2-mode2-mode3-s8.md](tests/evaluation-runs/stage2-mode2-mode3-s8.md)).
 
 ---
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A["1. Scope & Git State"] --> B["2. Fast Recon (wreck_recon.py) & Baseline Tests"]
-    B --> C["3. Load Targeted Domain References"]
-    C --> D["4. Audit & Challenge Slop (10-Field Findings)"]
-    D --> E{"Mode?"}
-    E -->|Audit / Gate| F["5. 5-State Verification Report"]
-    E -->|Repair / Build| G["5. Minimal Batched Fixes (Preserve User Work)"]
-    G --> H["6. Regression Tests & Diff Check"]
-    H --> F
-```
+<p align="center">
+  <img src="docs/assets/card-workflow.svg" width="880" alt="WRECK 5-step execution workflow" />
+</p>
 
-### Evidence over arbitrary scores
+WRECK prohibits model-invented quality ratings (never claiming `"UI Polish: 88%"` or `"100% Secure"`). Every finding uses the 10-field `WRECK-<DOM>-<NNN>` schema ([audit-methodology.md](skills/wreck/references/audit-methodology.md)) and every summary table uses five explicit verification states: **`Passed`**, **`Failed`**, **`Needs review`**, **`Not checked`**, and **`Not applicable`**.
 
-WRECK is designed around findings that can be inspected—not made-up quality percentages (never claiming `"97% Professional"` or `"100% Secure"`).
-
-Each finding uses WRECK's 10-field `WRECK-<DOM>-<NNN>` schema ([skills/wreck/references/audit-methodology.md](skills/wreck/references/audit-methodology.md)):
-
-- Stable ID (`WRECK-SEC-001`, `WRECK-UX-001`, etc.), category, and severity (`Critical` to `Informational`).
-- Confidence level (`High`, `Medium`, `Low`).
-- Affected location (`file:line-range`, component, route, or workflow).
-- Concrete evidence (with secret values strictly `[REDACTED]`).
-- Root cause and real-world impact.
-- Recommended minimal correction and exact validation criteria.
-- Status (`Open`, `Planned`, `Fixed`, `Partially fixed`, `Accepted risk`, `Not verified`).
-
-Every summary table uses five explicit verification states: **`Passed`**, **`Failed`**, **`Needs review`**, **`Not checked`**, and **`Not applicable`**.
-
-See:
-- **Complete Example Audit Report:** [skills/wreck/assets/examples/example-audit-report.md](skills/wreck/assets/examples/example-audit-report.md)
+- **Worked Audit Report:** [skills/wreck/assets/examples/example-audit-report.md](skills/wreck/assets/examples/example-audit-report.md)
 - **Sample 10-Field Findings:** [skills/wreck/assets/examples/sample-findings.md](skills/wreck/assets/examples/sample-findings.md)
 
 ---
 
-## Evaluation and evidence
+## Before and after demonstration
 
-WRECK includes a comprehensive evaluation suite in [tests/](tests/) with 8 seeded scenarios (`S1`–`S8`) plus a Mode 3 greenfield showcase (`09-mode3-build-without-slop`), standardized pressure prompts ([tests/scenarios/scenarios.md](tests/scenarios/scenarios.md)), and ground-truth expectations ([tests/expected-findings/expected-findings.json](tests/expected-findings/expected-findings.json)).
+<p align="center">
+  <img src="docs/assets/card-before-after.svg" width="880" alt="Before and After transformation on Clinical Laboratory Specimen Tracker" />
+</p>
 
-In our benchmark evaluations ([docs/evaluation.md](docs/evaluation.md)):
+Walk through the full test-verified comparison in [docs/before-and-after.md](docs/before-and-after.md) comparing [tests/fixtures/01-design-slop/](tests/fixtures/01-design-slop/) against [tests/fixtures/01-design-slop-repaired/](tests/fixtures/01-design-slop-repaired/).
 
-- **Baseline agent (without WRECK):** Identified code defects, but had **0% compliance** (`0/18`) with structured 10-field finding contracts (omitting confidence levels, root-cause vs. impact separation, and executable validation criteria), used inconsistent ad-hoc status labels, and listed findings in file order rather than cross-domain risk order ([tests/evaluation-runs/baseline-without-wreck.md](tests/evaluation-runs/baseline-without-wreck.md)).
-- **WRECK-guided agent (`skills/wreck/SKILL.md`):** Achieved **100% recall** (`34/34` seeded defects across Scenarios S1–S8), **100% 10-field schema compliance**, **100% 5-state verification table compliance**, reduced a `2N+1` query loop from `11` queries to `1` verified SQL `SELECT` in Fixture `07`, refused to falsify unrun Chromium/DAST/PostgreSQL/k6 gates in Fixture `08`, and built a zero-slop clinical module passing `7/7` unit tests in Mode 3 ([tests/evaluation-runs/wreck-with-skill.md](tests/evaluation-runs/wreck-with-skill.md) & [tests/evaluation-runs/stage2-mode2-mode3-s8.md](tests/evaluation-runs/stage2-mode2-mode3-s8.md)).
+---
+
+## What WRECK checks
+
+<p align="center">
+  <img src="docs/assets/card-domains.svg" width="880" alt="9 quality domains audited by WRECK" />
+</p>
+
+---
+
+## Quick start
+
+Install the single `wreck` skill package into **Claude Code, OpenAI Codex, OpenCode, Gemini CLI, Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, or Roo Code**.
+
+### Option 1: Using `npx skills` CLI
+
+```bash
+# Install into Claude Code, Codex, OpenCode, Gemini CLI, and Cursor at once:
+npx skills add Hatchuuuu/Wreck --skill wreck -a claude-code -a codex -a opencode -a gemini-cli -a cursor
+```
+
+### Option 2: Zero-Dependency Python Installer
+
+From a cloned copy of this repository:
+
+```bash
+# Install into your project for all supported agent ecosystems:
+python skills/wreck/scripts/install_skill.py --agent all --target-dir /path/to/your/project
+
+# Install globally into your home directory (~/) across Claude, Codex, OpenCode, Gemini, and Cursor:
+python skills/wreck/scripts/install_skill.py --agent claude,codex,opencode,gemini,cursor --global
+```
+
+<details>
+<summary>Supported Agent Directories (Project &amp; Global Paths)</summary>
+
+| Agent | Project Path | Global Path |
+|---|---|---|
+| **Claude Code** | `.claude/skills/wreck/` | `~/.claude/skills/wreck/` |
+| **OpenAI Codex** | `.agents/skills/wreck/` / `.codex/skills/wreck/` | `~/.agents/skills/wreck/` / `~/.codex/skills/wreck/` |
+| **OpenCode** | `.opencode/skills/wreck/` / `.agents/skills/wreck/` | `~/.config/opencode/skills/wreck/` / `~/.agents/skills/wreck/` |
+| **Gemini CLI / Antigravity** | `.gemini/skills/wreck/` / `.agents/skills/wreck/` | `~/.gemini/skills/wreck/` / `~/.gemini/config/skills/wreck/` / `~/.agents/skills/wreck/` |
+| **Cursor** | `.cursor/skills/wreck/` | `~/.cursor/skills/wreck/` |
+| **GitHub Copilot** | `.github/skills/wreck/` / `.agents/skills/wreck/` | `~/.copilot/skills/wreck/` |
+| **Windsurf / Cline / Roo** | `.windsurf/skills/wreck/`, `.cline/skills/wreck/`, `.roo/skills/wreck/` | `~/.codeium/windsurf/skills/wreck/`, `~/.cline/skills/wreck/`, `~/.roo/skills/wreck/` |
+
+</details>
+
+<details>
+<summary>What Is Included Inside the Single Skill (`skills/wreck/`)</summary>
+
+- **1 Entry Point:** [skills/wreck/SKILL.md](skills/wreck/SKILL.md)
+- **10 Domain & Workflow Guides (`skills/wreck/references/`):** `operating-workflow.md`, `audit-methodology.md`, `anti-ai-slop-design.md`, `ui-ux-functionality.md`, `security-engineering.md`, `architecture-and-code-quality.md`, `testing-and-reliability.md`, `accessibility-and-performance.md`, `repair-safety.md`, `reporting.md`
+- **4 Report Templates (`skills/wreck/assets/templates/`):** `audit-report.md`, `repair-plan.md`, `design-review.md`, `release-readiness.md`
+- **2 Worked Examples (`skills/wreck/assets/examples/`):** `sample-findings.md`, `example-audit-report.md`
+- **2 Helper Scripts (`skills/wreck/scripts/`):** `wreck_recon.py`, `install_skill.py`
+
+</details>
+
+<details>
+<summary>Run the Deterministic Validation &amp; Test Suite Locally</summary>
+
+```bash
+python -B tests/validate_skill.py
+python -B tests/compatibility/verify_install.py
+python -B -m unittest tests/test_wreck_recon.py -v
+python -B -m unittest discover -s tests/fixtures/01-design-slop-repaired -p "test_*.py" -v
+python -B -m unittest discover -s tests/fixtures/05-mixed-existing-project -p "test_*.py" -v
+python -B -m unittest discover -s tests/fixtures/07-fullstack-api-and-ui -p "test_*.py" -v
+python -B -m unittest discover -s tests/fixtures/07-fullstack-api-and-ui-repaired -p "test_*.py" -v
+python -B -m unittest discover -s tests/fixtures/09-mode3-build-without-slop -p "test_*.py" -v
+```
+
+</details>
+
+---
+
+## Shorthand commands
+
+Trigger WRECK in any coding agent using short commands or natural language:
+
+| Command | Operating Mode | What WRECK Does |
+|---|---|---|
+| `WRECK audit` / `/wreck audit` | **Mode 1: Existing-Project Audit** | Read-only inspection across all 9 domains. Modifies `0` files. |
+| `WRECK fix` / `/wreck fix` | **Mode 2: Audit &amp; Repair** | Audits, prioritizes by risk, applies minimal reversible fixes while preserving uncommitted user work, and verifies. |
+| `WRECK build: <feature>` | **Mode 3: Build Without Slop** | Designs and builds new features in vertical slices with fitted tokens, security checks, and unit tests. |
+| `WRECK ui` | **Mode 4: Targeted UI/UX &amp; A11Y Review** | Strips generic AI design slop, fake metrics, dead buttons, and WCAG 2.2 AA barriers. |
+| `WRECK sec` | **Mode 4: Targeted Security Review** | Audits against OWASP Top 10:2025 &amp; ASVS 5.0.0 (`[REDACTED]` secret hygiene, BOLA/IDOR, injections). |
+| `WRECK arch` | **Mode 4: Targeted Architecture Review** | Reviews module coupling, DB transaction safety, check-then-act races, and vacuous tests without premature microservice bloat. |
+| `WRECK gate` / `/wreck gate` | **Mode 5: Final Quality Gate** | Release readiness gate reporting verified `Passed`/`Failed` checks and honest `Not checked` items. |
 
 ---
 
@@ -177,47 +175,19 @@ In our benchmark evaluations ([docs/evaluation.md](docs/evaluation.md)):
 
 ```text
 WRECK/
-├── skills/
-│   └── wreck/
-│       ├── SKILL.md
-│       ├── references/
-│       │   ├── operating-workflow.md
-│       │   ├── audit-methodology.md
-│       │   ├── anti-ai-slop-design.md
-│       │   ├── ui-ux-functionality.md
-│       │   ├── security-engineering.md
-│       │   ├── architecture-and-code-quality.md
-│       │   ├── testing-and-reliability.md
-│       │   ├── accessibility-and-performance.md
-│       │   ├── repair-safety.md
-│       │   └── reporting.md
-│       ├── assets/
-│       │   ├── templates/
-│       │   │   ├── audit-report.md
-│       │   │   ├── repair-plan.md
-│       │   │   ├── design-review.md
-│       │   │   └── release-readiness.md
-│       │   └── examples/
-│       │       ├── sample-findings.md
-│       │       └── example-audit-report.md
-│       └── scripts/
-│           ├── wreck_recon.py
-│           └── install_skill.py
-├── tests/
-│   ├── fixtures/
-│   ├── scenarios/
-│   ├── expected-findings/
-│   ├── evaluation-runs/
-│   ├── compatibility/
-│   ├── test_wreck_recon.py
-│   └── validate_skill.py
-├── docs/
-│   ├── methodology.md
-│   ├── before-and-after.md
-│   ├── compatibility.md
-│   ├── evaluation.md
-│   └── roadmap.md
-├── .github/
+├── skills/wreck/               # Canonical Agent Skill source of truth (SKILL.md, references/, assets/, scripts/)
+├── .agents/skills/wreck/       # Pre-populated universal cross-agent discovery (Codex, OpenCode, Gemini, Copilot)
+├── .claude/skills/wreck/       # Pre-populated Claude Code project skill
+├── .codex/skills/wreck/        # Pre-populated OpenAI Codex project skill
+├── .opencode/skills/wreck/     # Pre-populated OpenCode project skill
+├── .gemini/skills/wreck/       # Pre-populated Gemini CLI / Antigravity project skill
+├── .cursor/skills/wreck/       # Pre-populated Cursor project skill
+├── .windsurf/skills/wreck/     # Pre-populated Windsurf project skill
+├── .cline/skills/wreck/        # Pre-populated Cline project skill
+├── .roo/skills/wreck/          # Pre-populated Roo Code project skill
+├── .github/                    # GitHub Copilot skill (.github/skills/wreck/), CI workflows & templates
+├── tests/                      # Package validator, multi-agent install smoke test, recon tests & fixtures 01–09
+├── docs/                       # Methodology, Before & After, Compatibility, Evaluation, Roadmap & SVG assets
 ├── README.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
@@ -226,19 +196,17 @@ WRECK/
 └── LICENSE
 ```
 
-## Contributing & Security
+## Contributing
 
-- Read [CONTRIBUTING.md](CONTRIBUTING.md) for the Test-Driven Documentation (`RED → GREEN → REFACTOR`) contribution workflow.
-- Follow the private vulnerability reporting policy in [SECURITY.md](SECURITY.md).
+Contributions follow a Test-Driven Documentation workflow (`RED → GREEN → REFACTOR`) outlined in [CONTRIBUTING.md](CONTRIBUTING.md). Security reports should follow the private disclosure policy in [SECURITY.md](SECURITY.md). See [docs/roadmap.md](docs/roadmap.md) for upcoming `v1.0.0` milestones.
 
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
 
----
+<br />
 
-<div align="center">
-  <strong>WRECK — Destroy AI slop. Demand better software.</strong>
-  <br />
-  <sub>Built for developers who expect more than code that merely compiles.</sub>
-</div>
+<p align="center">
+  <strong>WRECK — Destroy AI slop. Demand better software.</strong><br />
+  <sub>Built for engineers who expect more than code that merely compiles.</sub>
+</p>

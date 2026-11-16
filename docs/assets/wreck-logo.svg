@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="WRECK emblem">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#181b24"/>
+      <stop offset="100%" stop-color="#0d0f14"/>
+    </linearGradient>
+    <linearGradient id="strike" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f4f5"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="#2b3040" stroke-width="2"/>
+  <!-- Outer structural bracket / frame -->
+  <path d="M28 40 L38 86 L53 86 L64 56 L75 86 L90 86 L100 40" fill="none" stroke="#f4f4f5" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Clean diagonal fracture / chisel cut mark representing cutting through AI slop -->
+  <path d="M56 30 L76 30 L62 66 L72 66 L50 98 L58 70 L48 70 Z" fill="url(#strike)" opacity="0.95"/>
+</svg>

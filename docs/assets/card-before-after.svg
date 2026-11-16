@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 416" width="880" height="416" role="img" aria-label="Before and After Clinical Specimen Tracker comparison">
+  <rect x="1" y="1" width="878" height="414" rx="14" fill="#111319" stroke="#272c38" stroke-width="1.5"/>
+  <text x="36" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#71717a">BEFORE &amp; AFTER — FIXTURE 01 (CLINICAL SPECIMEN TRACKER)</text>
+  <text x="36" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#fafafa">Stripping AI marketing slop to surface patient-critical workflow alerts.</text>
+
+  <!-- LEFT: BEFORE (AI SLOP) -->
+  <rect x="32" y="88" width="398" height="296" rx="12" fill="#0d0f14" stroke="#3f2329" stroke-width="1.5"/>
+  <text x="50" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#f87171">BEFORE · 01-design-slop</text>
+  <!-- Misplaced neon SaaS hero inside clinical app -->
+  <rect x="50" y="128" width="362" height="58" rx="8" fill="#1f103d" stroke="#db2777" stroke-width="1.2"/>
+  <text x="231" y="150" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#f9a8d4">Supercharge Lab Synergy 10x</text>
+  <text x="231" y="170" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">ACME BioCorp · Globex Health (Fake Proof)</text>
+  <!-- Fake KPI cards -->
+  <rect x="50" y="196" width="175" height="48" rx="6" fill="#181b25" stroke="#334155" stroke-width="1"/>
+  <text x="62" y="215" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Synergy Velocity</text>
+  <text x="62" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f4f4f5">+428.5%</text>
+  <rect x="237" y="196" width="175" height="48" rx="6" fill="#181b25" stroke="#334155" stroke-width="1"/>
+  <text x="249" y="215" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#94a3b8">Specimen Vibes Score</text>
+  <text x="249" y="233" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f4f4f5">9.8 / 10</text>
+  <!-- Unreadable pastel status badge + dead control -->
+  <rect x="50" y="256" width="362" height="44" rx="6" fill="#151821" stroke="#272c38"/>
+  <text x="62" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#94a3b8">SP-9041 · 11.4 C</text>
+  <rect x="190" y="266" width="118" height="24" rx="12" fill="#e2e8f0"/>
+  <text x="249" y="282" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#cbd5e1">TEMP_EXCURSION</text>
+  <text x="320" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#71717a">onClick=&#123;()=&gt;&#123;&#125;&#125;</text>
+  <!-- Failure summary line -->
+  <rect x="50" y="314" width="362" height="50" rx="8" fill="#1f1216" stroke="#7f1d1d" stroke-width="1"/>
+  <text x="64" y="335" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#fca5a5">FAILED: Contrast 1.32:1 (Fails WCAG AA 4.5:1)</text>
+  <text x="64" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#fca5a5">Dead buttons · Perpetual 0.35s row pulse · Unlabeled input</text>
+
+  <!-- RIGHT: AFTER (REPAIRED) -->
+  <rect x="450" y="88" width="398" height="296" rx="12" fill="#0d0f14" stroke="#1e3a2f" stroke-width="1.5"/>
+  <text x="468" y="114" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#34d399">AFTER · 01-design-slop-repaired</text>
+  <!-- Clean clinical shift header + authentic data counters -->
+  <rect x="468" y="128" width="362" height="58" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="482" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Clinical Specimen Shift Handoff</text>
+  <text x="482" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">Excursions: 1  ·  STAT Active: 2  ·  Total: 3</text>
+  <!-- Wired accessible toolbar -->
+  <rect x="468" y="196" width="136" height="32" rx="6" fill="#0284c7"/>
+  <text x="536" y="216" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">Filter STAT (Active)</text>
+  <rect x="614" y="196" width="216" height="32" rx="6" fill="#f8fafc" stroke="#64748b"/>
+  <text x="626" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#334155">Search specimen or patient...</text>
+  <!-- Repaired high-contrast critical row -->
+  <rect x="468" y="240" width="362" height="60" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="482" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">SP-9041</text>
+  <text x="546" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#0f172a">11.4°C (max 8.0)</text>
+  <rect x="482" y="273" width="186" height="20" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="575" y="287" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#7f1d1d">! CRITICAL: TEMP EXCURSION</text>
+  <rect x="698" y="256" width="118" height="28" rx="6" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
+  <text x="757" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f172a">Acknowledge</text>
+  <!-- Pass summary line -->
+  <rect x="468" y="314" width="362" height="50" rx="8" fill="#0d231b" stroke="#059669" stroke-width="1"/>
+  <text x="482" y="335" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#6ee7b7">PASSED: 8.94:1 Critical Contrast (AA &amp; AAA)</text>
+  <text x="482" y="353" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#a7f3d0">3/3 automated tests pass · prefers-reduced-motion · :focus-visible</text>
+</svg>

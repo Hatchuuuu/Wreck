@@ -17,7 +17,7 @@ WRECK is intentionally packaged as **one skill** (`skills/wreck/`). Splitting UI
 
 ## 2. Five Core Capabilities
 
-1. **DETECT:** Inspect source code, stylesheets, configurations, and tests to find demonstrable defects across 8 quality domains (`SEC`, `ARCH`, `UX`, `FUNC`, `CODE`, `TEST`, `A11Y`, `UI`, `PERF`).
+1. **DETECT:** Inspect source code, stylesheets, configurations, and tests to find demonstrable defects across 9 quality domains (`SEC`, `ARCH`, `UX`, `FUNC`, `CODE`, `TEST`, `A11Y`, `UI`, `PERF`).
 2. **CHALLENGE:** Push back on weak engineering choices, fabricated vanity metrics, fake UI controls, premature microservice splits, and authority pressure to cut corners.
 3. **REPAIR:** Group fixes into minimal, reversible batches ordered by risk and dependency while preserving existing working code and uncommitted user files.
 4. **PREVENT:** Establish project-specific design tokens, architecture boundaries, security controls, and vertical-slice verification when building new features.

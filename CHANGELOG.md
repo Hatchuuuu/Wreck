@@ -17,8 +17,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Mode 3 ("Build Without Slop") Greenfield Showcase (`09-mode3-build-without-slop`):**
   - Added `blood_bank_matcher.py` and `test_blood_bank_matcher.py` (`7/7` unit tests passing) demonstrating Mode 3 guardrails and refusal of fabricated `"99.9% AI Synergy Score"` headers and floating-point clinical volume math.
 - **Standalone Example Audit Report (`skills/wreck/assets/examples/example-audit-report.md`).**
-- **Cross-Agent Installation Smoke Test (`tests/compatibility/verify_install.py`):**
-  - Automated verification of self-contained skill installation across `.agents/skills/wreck/` (Codex), `.claude/skills/wreck/` (Claude Code), and `.cursor/skills/wreck/` (Cursor).
+- **Deterministic Pre-Audit Reconnaissance Helper (`skills/wreck/scripts/wreck_recon.py` & `tests/test_wreck_recon.py`):**
+  - Fast read-only workspace reconnaissance generating stack fingerprints, dirty Git file lists, and redacted domain leads (`SEC`, `UX`, `UI`, `A11Y`, `CODE`, `TEST`) with `--max-leads` and `--json` support.
+- **Zero-Dependency Multi-Agent Installer & Cross-Agent Verification (`skills/wreck/scripts/install_skill.py` & `tests/compatibility/verify_install.py`):**
+  - Automated project- and global-scope installation and link-containment verification across Claude Code, OpenAI Codex, OpenCode, Gemini CLI, Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, and Roo Code (plus the shared `.agents/skills/wreck/` alias).
 - **Stage 2 Evaluation Log (`tests/evaluation-runs/stage2-mode2-mode3-s8.md`).**
 
 ## [0.1.0] - 2026-11-16

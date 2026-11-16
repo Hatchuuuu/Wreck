@@ -1,6 +1,6 @@
 # Agent Compatibility and Multi-Agent Installation Guide
 
-WRECK is packaged as a standard, portable Agent Skill directory (`skills/wreck/`) with a required `SKILL.md` entry point, domain references in `references/`, report templates in `assets/`, and optional zero-dependency Python helpers in `scripts/`.
+WRECK is packaged as a standard, portable Agent Skill directory (`skills/wreck/`) with a required `SKILL.md` entry point, domain references in `references/`, report templates in `assets/`, and optional zero-dependency Python helpers in `scripts/`. For instant out-of-the-box discovery when cloning or opening this repository directly, all 10 project-level agent directories (`.agents/`, `.claude/`, `.codex/`, `.opencode/`, `.gemini/`, `.cursor/`, `.github/skills/`, `.windsurf/`, `.cline/`, `.roo/`) are pre-populated and automatically verified in sync with `skills/wreck/` by CI (`tests/validate_skill.py`).
 
 It is designed to work across **Claude Code, OpenAI Codex, OpenCode, Gemini CLI, Google Antigravity, Cursor, GitHub Copilot, Windsurf, Cline, and Roo Code**.
 
@@ -10,22 +10,20 @@ It is designed to work across **Claude Code, OpenAI Codex, OpenCode, Gemini CLI,
 
 ### Option A: Using the Community `skills` CLI (`npx skills`)
 
-Replace `<GITHUB_OWNER>` with the repository owner or organization:
-
 ```bash
 # Install for Claude Code, Codex, OpenCode, Gemini CLI, and Cursor in one command:
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a claude-code -a codex -a opencode -a gemini-cli -a cursor
+npx skills add Hatchuuuu/Wreck --skill wreck -a claude-code -a codex -a opencode -a gemini-cli -a cursor
 
 # Or install for a single coding agent:
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a claude-code
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a codex
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a opencode
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a gemini-cli
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a cursor
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a github-copilot
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a windsurf
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a cline
-npx skills add <GITHUB_OWNER>/WRECK --skill wreck -a roo
+npx skills add Hatchuuuu/Wreck --skill wreck -a claude-code
+npx skills add Hatchuuuu/Wreck --skill wreck -a codex
+npx skills add Hatchuuuu/Wreck --skill wreck -a opencode
+npx skills add Hatchuuuu/Wreck --skill wreck -a gemini-cli
+npx skills add Hatchuuuu/Wreck --skill wreck -a cursor
+npx skills add Hatchuuuu/Wreck --skill wreck -a github-copilot
+npx skills add Hatchuuuu/Wreck --skill wreck -a windsurf
+npx skills add Hatchuuuu/Wreck --skill wreck -a cline
+npx skills add Hatchuuuu/Wreck --skill wreck -a roo
 ```
 
 ### Option B: Zero-Dependency Python Installer (`install_skill.py` — No Node.js Required)
