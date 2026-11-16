@@ -33,11 +33,11 @@ Without WRECK, the AI generated a flashy SaaS landing-page template ([dashboard.
 
 | Dimension | Before (`01-design-slop`) | After (`01-design-slop-repaired`) | Verification Evidence |
 |---|---|---|---|
-| **Above-the-Fold Hierarchy** | Giant neon marketing banner + 4 fake KPI cards above the table | Clinical top context bar, segmented live count strip (`Excursions: 1`, `STAT Active: 2`, `Total: 3`), and active cold-chain alert banner | Verified in `test_repaired_design.py` |
-| **Critical Status Contrast (WCAG 2.2 AA)** | `#cbd5e1` on `#e2e8f0` (**1.32:1** — Fails AA `4.5:1`) | `#7f1d1d` on `#fef2f2` (**8.94:1** — Passes AA & AAA) + `2px solid #dc2626` border + `! CRITICAL:` prefix | Mathematically verified (`>= 7.0:1`) in `test_repaired_design.py` |
-| **Primary Body Contrast** | `#64748b` on `#475569` (**1.57:1** — Fails AA) | `#0f172a` on `#f8fafc` (**16.9:1** — Passes AAA) | Mathematically verified (`>= 12.0:1`) in `test_repaired_design.py` |
+| **Above-the-Fold Hierarchy** | Giant neon marketing banner + 4 fake KPI cards above the table | Obsidian clinical workspace with sidebar nav, live queue counts (`Excursions: 1`, `STAT Active: 2`, `Total: 3`), and excursion sensor trace | Verified in `test_repaired_design.py` |
+| **Critical Status Contrast (WCAG 2.2 AA/AAA)** | `#cbd5e1` on `#e2e8f0` (**1.32:1** — Fails AA `4.5:1`) | `#fecaca` on `#2c1215` (**12.05:1** — Passes AA & AAA) + `1.5px solid #dc2626` border + `! CRITICAL:` prefix | Mathematically verified (`>= 11.0:1`) in `test_repaired_design.py` |
+| **Primary Body Contrast** | `#64748b` on `#475569` (**1.57:1** — Fails AA) | `#f4f4f6` on `#0b0c0e` (**17.81:1** — Passes AAA) | Mathematically verified (`>= 16.0:1`) in `test_repaired_design.py` |
 | **Interactive Controls** | Empty `onClick={() => {}}`, unwired search input, non-semantic `<div>` | Working `statOnly` toggle (`aria-pressed`), real-time search filter, and stateful `Acknowledge` `<button>` | Verified in `dashboard.tsx` |
-| **Keyboard & Screen Reader Access** | Unlabeled `<input>`, unfocusable `<div>` with `outline: none` | Explicit `<label htmlFor="specimen-search">`, native `<button>` elements, `3px solid #0284c7` `:focus-visible` ring | Verified in `test_repaired_design.py` |
+| **Keyboard & Screen Reader Access** | Unlabeled `<input>`, unfocusable `<div>` with `outline: none` | Explicit `<label htmlFor="specimen-search">`, native `<button>` elements, `2.5px solid #38bdf8` `:focus-visible` ring | Verified in `test_repaired_design.py` |
 | **Motion & Typography** | Infinite `0.35s` row pulsing; `Comic Sans MS` font stack | Zero perpetual animations; `@media (prefers-reduced-motion: reduce)` guard; `tabular-nums` for temperatures/IDs | Verified in `test_repaired_design.py` |
 
 ---
@@ -85,15 +85,14 @@ Without WRECK, the AI generated a flashy SaaS landing-page template ([dashboard.
     <div className="cell-secondary tabular-num">{row.dob}</div>
   </td>
   <td className="tabular-num">
-    <div className={isCritical ? "temp-reading temp-reading-critical" : "temp-reading"}>
-      {row.tempC.toFixed(1)}°C{" "}
-      {delta > 0 && <span className="temp-delta">(+{delta.toFixed(1)}°C)</span>}
+    <div className={isCritical ? "temp-critical" : ""}>
+      {row.tempC.toFixed(1)}°C
     </div>
     <div className="cell-secondary">Max {row.maxTempC.toFixed(1)}°C</div>
   </td>
   <td>
     <span className={meta.badgeClass}>
-      <StatusIcon status={row.status} />
+      <StatusDot status={row.status} />
       {meta.label}
     </span>
   </td>
