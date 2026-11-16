@@ -16,7 +16,6 @@
 <p align="center">
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="#benchmarks">Benchmarks</a> &nbsp;·&nbsp;
-  <a href="#before-and-after-demonstration">Before &amp; After</a> &nbsp;·&nbsp;
   <a href="#shorthand-commands">Commands</a> &nbsp;·&nbsp;
   <a href="#project-structure">Structure</a> &nbsp;·&nbsp;
   <a href="#contributing">Contributing</a>
@@ -69,16 +68,6 @@ WRECK prohibits model-invented quality ratings (never claiming `"UI Polish: 88%"
 
 - **Worked Audit Report:** [skills/wreck/assets/examples/example-audit-report.md](skills/wreck/assets/examples/example-audit-report.md)
 - **Sample 10-Field Findings:** [skills/wreck/assets/examples/sample-findings.md](skills/wreck/assets/examples/sample-findings.md)
-
----
-
-## Before and after demonstration
-
-<p align="center">
-  <img src="docs/assets/card-before-after.png" width="880" alt="Before and After transformation on Clinical Laboratory Specimen Tracker" />
-</p>
-
-Walk through the full test-verified comparison in [docs/before-and-after.md](docs/before-and-after.md) comparing [tests/fixtures/01-design-slop/](tests/fixtures/01-design-slop/) against [tests/fixtures/01-design-slop-repaired/](tests/fixtures/01-design-slop-repaired/).
 
 ---
 
