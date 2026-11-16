@@ -1,261 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 286" width="880" height="286" role="img" aria-label="WRECK v0.5.0 release overview card">
-  <rect x="1" y="1" width="878" height="284" rx="14" fill="#111319" stroke="#272c38" stroke-width="1.5"/>
-  <!-- Dot-matrix 0.5 graphic -->
-  <circle cx="28" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="32" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="50" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="68" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="86" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="104" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="122" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="140" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="158" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="176" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="194" r="3.2" fill="#1e222d"/>
-  <circle cx="28" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="46" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="64" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="82" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="100" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="118" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="136" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="154" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="172" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="190" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="208" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="226" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="244" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="262" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="280" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="298" cy="212" r="3.2" fill="#1e222d"/>
-  <circle cx="60" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="78" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="96" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="204" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="222" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="240" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="258" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="276" cy="46" r="6.2" fill="#93c5fd"/>
-  <circle cx="42" cy="64" r="6.2" fill="#93c5fd"/>
-  <circle cx="60" cy="64" r="6.2" fill="#93c5fd"/>
-  <circle cx="96" cy="64" r="6.2" fill="#93c5fd"/>
-  <circle cx="114" cy="64" r="6.2" fill="#93c5fd"/>
-  <circle cx="204" cy="64" r="6.2" fill="#93c5fd"/>
-  <circle cx="222" cy="64" r="6.2" fill="#93c5fd"/>
-  <circle cx="42" cy="82" r="6.2" fill="#93c5fd"/>
-  <circle cx="60" cy="82" r="6.2" fill="#93c5fd"/>
-  <circle cx="96" cy="82" r="6.2" fill="#93c5fd"/>
-  <circle cx="114" cy="82" r="6.2" fill="#93c5fd"/>
-  <circle cx="204" cy="82" r="6.2" fill="#93c5fd"/>
-  <circle cx="222" cy="82" r="6.2" fill="#93c5fd"/>
-  <circle cx="42" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="60" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="96" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="114" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="204" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="222" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="240" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="258" cy="100" r="6.2" fill="#a5b4fc"/>
-  <circle cx="42" cy="118" r="6.2" fill="#a5b4fc"/>
-  <circle cx="60" cy="118" r="6.2" fill="#a5b4fc"/>
-  <circle cx="96" cy="118" r="6.2" fill="#a5b4fc"/>
-  <circle cx="114" cy="118" r="6.2" fill="#a5b4fc"/>
-  <circle cx="258" cy="118" r="6.2" fill="#a5b4fc"/>
-  <circle cx="276" cy="118" r="6.2" fill="#a5b4fc"/>
-  <circle cx="42" cy="136" r="6.2" fill="#a5b4fc"/>
-  <circle cx="60" cy="136" r="6.2" fill="#a5b4fc"/>
-  <circle cx="96" cy="136" r="6.2" fill="#a5b4fc"/>
-  <circle cx="114" cy="136" r="6.2" fill="#a5b4fc"/>
-  <circle cx="258" cy="136" r="6.2" fill="#a5b4fc"/>
-  <circle cx="276" cy="136" r="6.2" fill="#a5b4fc"/>
-  <circle cx="42" cy="154" r="6.2" fill="#c084fc"/>
-  <circle cx="60" cy="154" r="6.2" fill="#c084fc"/>
-  <circle cx="96" cy="154" r="6.2" fill="#c084fc"/>
-  <circle cx="114" cy="154" r="6.2" fill="#c084fc"/>
-  <circle cx="258" cy="154" r="6.2" fill="#c084fc"/>
-  <circle cx="276" cy="154" r="6.2" fill="#c084fc"/>
-  <circle cx="42" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="60" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="96" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="114" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="150" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="168" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="204" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="222" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="258" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="276" cy="172" r="6.2" fill="#c084fc"/>
-  <circle cx="60" cy="190" r="6.2" fill="#c084fc"/>
-  <circle cx="78" cy="190" r="6.2" fill="#c084fc"/>
-  <circle cx="96" cy="190" r="6.2" fill="#c084fc"/>
-  <circle cx="150" cy="190" r="6.2" fill="#c084fc"/>
-  <circle cx="168" cy="190" r="6.2" fill="#c084fc"/>
-  <circle cx="222" cy="190" r="6.2" fill="#c084fc"/>
-  <circle cx="240" cy="190" r="6.2" fill="#c084fc"/>
-  <circle cx="258" cy="190" r="6.2" fill="#c084fc"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 268" width="880" height="268" role="img" aria-label="WRECK v1.0.0 Five Core Capabilities">
+  <rect x="1" y="1" width="878" height="266" rx="12" fill="#080b11" stroke="#1e293b" stroke-width="1.5"/>
+  <line x1="1" y1="52" x2="879" y2="52" stroke="#172030" stroke-width="1"/>
 
-  <!-- Right editorial summary -->
-  <text x="366" y="54" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" letter-spacing="1.4" fill="#71717a">RELEASE HIGHLIGHTS</text>
-  <text x="366" y="90" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#fafafa">WRECK v0.5.0 Beta</text>
-  <text x="366" y="116" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#a1a1aa">One unified Agent Skill to destroy AI slop before code ships.</text>
+  <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#ff4d00" letter-spacing="1.2">CORE ARCHITECTURE // FIVE-CAPABILITY QUALITY ENGINE</text>
+  <text x="852" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#10b981">VERSION 1.0.0 STABLE</text>
 
-  <circle cx="372" cy="150" r="3" fill="#a78bfa"/>
-  <text x="386" y="154" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e4e4e7">1 unified skill (SKILL.md) + 10 lazy-loaded domain references</text>
+  <g transform="translate(24, 68)">
+    <rect x="0" y="0" width="156" height="142" rx="8" fill="#0d131d" stroke="#263347" stroke-width="1.2"/>
+    <rect x="0" y="0" width="156" height="4" rx="2" fill="#ff4d00"/>
+    <text x="14" y="26" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#ff6a2b">01 // DETECT</text>
+    <text x="14" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Forensic Audit</text>
+    <text x="14" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Finds real defects across</text>
+    <text x="14" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">UI, UX, SEC, ARCH, CODE,</text>
+    <text x="14" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">TEST, A11Y &amp; PERF with</text>
+    <text x="14" y="118" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">file:line citations.</text>
 
-  <circle cx="372" cy="180" r="3" fill="#a78bfa"/>
-  <text x="386" y="184" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e4e4e7">Deterministic wreck_recon.py scanner with [REDACTED] secrets</text>
+    <rect x="169" y="0" width="156" height="142" rx="8" fill="#0d131d" stroke="#263347" stroke-width="1.2"/>
+    <rect x="169" y="0" width="156" height="4" rx="2" fill="#f59e0b"/>
+    <text x="183" y="26" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#fbbf24">02 // CHALLENGE</text>
+    <text x="183" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Anti-Slop Pushback</text>
+    <text x="183" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Rejects fake KPIs, neon</text>
+    <text x="183" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">domain mismatches,</text>
+    <text x="183" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">microservice bloat &amp;</text>
+    <text x="183" y="118" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">prompt injections.</text>
 
-  <circle cx="372" cy="210" r="3" fill="#a78bfa"/>
-  <text x="386" y="214" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e4e4e7">Project &amp; global installer across 9+ AI coding agent ecosystems</text>
+    <rect x="338" y="0" width="156" height="142" rx="8" fill="#0d131d" stroke="#263347" stroke-width="1.2"/>
+    <rect x="338" y="0" width="156" height="4" rx="2" fill="#38bdf8"/>
+    <text x="352" y="26" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#38bdf8">03 // REPAIR</text>
+    <text x="352" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Surgical Fixes</text>
+    <text x="352" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Applies minimal, ordered</text>
+    <text x="352" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">repairs while preserving</text>
+    <text x="352" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">uncommitted Git files &amp;</text>
+    <text x="352" y="118" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">working APIs.</text>
 
-  <circle cx="372" cy="240" r="3" fill="#34d399"/>
-  <text x="386" y="244" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#e4e4e7">23 unit tests + multi-agent install &amp; package validators</text>
+    <rect x="507" y="0" width="156" height="142" rx="8" fill="#0d131d" stroke="#263347" stroke-width="1.2"/>
+    <rect x="507" y="0" width="156" height="4" rx="2" fill="#818cf8"/>
+    <text x="521" y="26" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#a5b4fc">04 // PREVENT</text>
+    <text x="521" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">Mode 3 Guardrails</text>
+    <text x="521" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Builds new features in</text>
+    <text x="521" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">vertical slices with</text>
+    <text x="521" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">fitted tokens, authz &amp;</text>
+    <text x="521" y="118" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">negative unit tests.</text>
+
+    <rect x="676" y="0" width="156" height="142" rx="8" fill="#0d131d" stroke="#263347" stroke-width="1.2"/>
+    <rect x="676" y="0" width="156" height="4" rx="2" fill="#10b981"/>
+    <text x="690" y="26" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#34d399">05 // VERIFY</text>
+    <text x="690" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#f8fafc">5-State Honesty</text>
+    <text x="690" y="70" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Never invents % scores</text>
+    <text x="690" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">or fake test runs. Uses</text>
+    <text x="690" y="102" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="11.5" fill="#94a3b8">Passed, Failed, Needs</text>
+    <text x="690" y="118" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#cbd5e1">review, Not checked.</text>
+  </g>
+
+  <rect x="24" y="224" width="832" height="28" rx="6" fill="#0c121c" stroke="#1e293b" stroke-width="1"/>
+  <text x="40" y="242" font-family="ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace" font-size="11" fill="#94a3b8">PACKAGE CONTENTS // <tspan fill="#f8fafc" font-weight="700">1</tspan> SKILL.md · <tspan fill="#f8fafc" font-weight="700">10</tspan> Domain References · <tspan fill="#f8fafc" font-weight="700">4</tspan> Report Templates · <tspan fill="#f8fafc" font-weight="700">2</tspan> Worked Reports · <tspan fill="#f8fafc" font-weight="700">2</tspan> Zero-Dep Python Scripts · <tspan fill="#f8fafc" font-weight="700">9</tspan> Eval Fixtures</text>
 </svg>
