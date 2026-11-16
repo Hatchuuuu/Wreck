@@ -1,0 +1,12 @@
+project-includes = [
+    "skills",
+    "tests",
+]
+project-excludes = ["**/__pycache__"]
+search-path = [
+    "skills/wreck/scripts",
+    "tests/fixtures/04-poor-architecture",
+    "tests/fixtures/05-mixed-existing-project",
+    "tests/fixtures/09-mode3-build-without-slop",
+]
+python-version = "3.12.0"

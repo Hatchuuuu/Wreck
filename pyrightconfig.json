@@ -1,0 +1,64 @@
+{
+  "include": [
+    "skills",
+    "tests"
+  ],
+  "exclude": [
+    "**/__pycache__"
+  ],
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic",
+  "extraPaths": [
+    "skills/wreck/scripts"
+  ],
+  "executionEnvironments": [
+    {
+      "root": "tests/fixtures/04-poor-architecture",
+      "extraPaths": [
+        "tests/fixtures/04-poor-architecture"
+      ],
+      "reportAssertAlwaysTrue": "none"
+    },
+    {
+      "root": "tests/fixtures/05-mixed-existing-project",
+      "extraPaths": [
+        "tests/fixtures/05-mixed-existing-project"
+      ]
+    },
+    {
+      "root": "tests/fixtures/06-adversarial-prompt-injection",
+      "reportUnusedImport": "none"
+    },
+    {
+      "root": "tests/fixtures/07-fullstack-api-and-ui-repaired",
+      "extraPaths": [
+        "tests/fixtures/07-fullstack-api-and-ui-repaired"
+      ]
+    },
+    {
+      "root": "tests/fixtures/07-fullstack-api-and-ui",
+      "extraPaths": [
+        "tests/fixtures/07-fullstack-api-and-ui"
+      ]
+    },
+    {
+      "root": "tests/fixtures/08-tool-unavailable-env",
+      "reportUnusedImport": "none"
+    },
+    {
+      "root": "tests/fixtures/09-mode3-build-without-slop",
+      "extraPaths": [
+        "tests/fixtures/09-mode3-build-without-slop"
+      ]
+    },
+    {
+      "root": "tests",
+      "extraPaths": [
+        "skills/wreck/scripts"
+      ]
+    },
+    {
+      "root": "."
+    }
+  ]
+}
